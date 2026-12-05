@@ -14,7 +14,10 @@ import Signup from './pages/Signup'
 import AuthCallback from './pages/AuthCallback'
 import CourtRulings from './pages/CourtRulings'
 import AdminGrants from './pages/AdminGrants'
-import Admin from './pages/Admin'
+import AdminHub from './pages/admin/AdminHub'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminUsers from './pages/admin/AdminUsers'
+import AdminUserDetail from './pages/admin/AdminUserDetail'
 import Profile from './pages/Profile'
 import Cart from './pages/Cart'
 import Chat from './pages/Chat'
@@ -39,7 +42,10 @@ export default function App() {
       <Route path="/cart" element={<Cart />} />
 
       {/* Admin — no layout */}
-      <Route path="/admin" element={<Admin />} />
+      <Route path="/admin" element={<AdminHub />} />
+      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin/users" element={<AdminUsers />} />
+      <Route path="/admin/users/:id" element={<AdminUserDetail />} />
       <Route path="/admin/grants" element={<AdminGrants />} />
 
       {/* Public pages — with layout */}

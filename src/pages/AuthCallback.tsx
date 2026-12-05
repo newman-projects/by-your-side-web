@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { authApi } from '../api/auth'
@@ -9,16 +9,33 @@ export default function AuthCallback() {
   const { loginWithTokens } = useAuth()
   const navigate = useNavigate()
 
+  const started = useRef(false)
+
   useEffect(() => {
-    const hash = window.location.hash.substring(1)
-    const params = new URLSearchParams(hash)
-    const accessToken = params.get('access_token')
-    const refreshToken = params.get('refresh_token')
+    // StrictMode runs effects twice in development; send the tokens only once.
+    if (started.current) return
+    started.current = true
+
+    const hashParams = new URLSearchParams(window.location.hash.substring(1))
+    const queryParams = new URLSearchParams(window.location.search)
+    const get = (k: string) => hashParams.get(k) ?? queryParams.get(k)
+
+    const providerError = get('error_description') || get('error')
+    if (providerError) {
+      setError(`הכניסה עם Google נכשלה: ${providerError.replace(/\+/g, ' ')}`)
+      return
+    }
+
+    const accessToken = get('access_token')
+    const refreshToken = get('refresh_token')
 
     if (!accessToken || !refreshToken) {
       setError('לא נמצאו פרטי אימות. נסו שוב.')
       return
     }
+
+    // Remove the tokens from the address bar and browser history.
+    window.history.replaceState(null, '', '/auth/callback')
 
     authApi.googleCallback(accessToken, refreshToken)
       .then(res => {

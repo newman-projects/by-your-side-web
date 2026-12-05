@@ -6,6 +6,17 @@ import { AuthProvider } from './context/AuthContext'
 import './index.css'
 import App from './App.tsx'
 
+// If Supabase doesn't accept our /auth/callback redirect, it sends the user to the
+// site's root URL instead, with the Google login tokens (or an error) in the
+// URL. Send those to the callback page so the login still finishes.
+{
+  const { pathname, hash, search } = window.location
+  const hasAuthResult = /(^|[#&?])(access_token|error_description)=/.test(hash + search)
+  if (hasAuthResult && pathname !== '/auth/callback') {
+    window.history.replaceState(null, '', `/auth/callback${search}${hash}`)
+  }
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

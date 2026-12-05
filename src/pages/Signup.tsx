@@ -26,6 +26,7 @@ export default function Signup() {
 
   // Google
   const [googleLoading, setGoogleLoading] = useState(false)
+  const [googleError, setGoogleError] = useState('')
 
   const { signup, loginWithTokens } = useAuth()
   const navigate = useNavigate()
@@ -96,12 +97,13 @@ export default function Signup() {
 
   // ── Google ─────────────────────────────────────────────
   const handleGoogle = async () => {
-    setGoogleLoading(true)
+    setGoogleLoading(true); setGoogleError('')
     try {
       const callbackUrl = `${window.location.origin}/auth/callback`
       const { url } = await authApi.getGoogleUrl(callbackUrl)
       window.location.href = url
-    } catch {
+    } catch (err: unknown) {
+      setGoogleError(err instanceof Error ? err.message : 'לא ניתן להתחיל כניסה עם Google. נסו שוב.')
       setGoogleLoading(false)
     }
   }
@@ -319,6 +321,7 @@ export default function Signup() {
                     המשך עם Google
                   </button>
                 )}
+                {googleError && <p className="text-red-600 text-[13px] text-center">{googleError}</p>}
               </div>
             )}
 

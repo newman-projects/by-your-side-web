@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { grantsApi, type Grant, type UpdateGrantBody } from '../api/grants'
 import { useAuth } from '../context/AuthContext'
-import { useNavigate } from 'react-router-dom'
-import { Search, RefreshCw, ExternalLink, X, Loader2, ChevronDown } from 'lucide-react'
+import { useNavigate, Link } from 'react-router-dom'
+import { Search, RefreshCw, ExternalLink, X, Loader2, ChevronDown, ArrowRight } from 'lucide-react'
 
 const STATUS_LABELS: Record<Grant['status'], string> = {
   new: 'חדש',
@@ -201,6 +201,10 @@ export default function AdminGrants() {
   return (
     <div dir="rtl" className="min-h-screen bg-[#F8FAFF] px-4 py-8">
       <div className="max-w-5xl mx-auto">
+        <Link to="/admin" className="inline-flex items-center gap-1.5 text-[#6b7280] text-[13px] hover:text-[#1e40af] transition-colors mb-5">
+          <ArrowRight size={14} />
+          חזרה לפאנל הניהול
+        </Link>
 
         {/* Header */}
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
