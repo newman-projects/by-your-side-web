@@ -165,9 +165,9 @@ export default function AdminGrants() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Grant | null>(null)
 
-  const { data: grants = [], isLoading } = useQuery({
+  const { data: grants = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['grants', statusFilter],
-    queryFn: () => grantsApi.list({ status: statusFilter || undefined, limit: 100 }),
+    queryFn: () => grantsApi.list({ status: statusFilter || undefined, limit: 1000 }),
     enabled: isAdmin,
   })
 
@@ -269,6 +269,14 @@ export default function AdminGrants() {
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
               <Loader2 size={28} className="animate-spin text-[#1e40af]" />
+            </div>
+          ) : isError ? (
+            <div role="alert" className="flex flex-col items-center justify-center py-20 text-center px-6">
+              <p className="text-[15px] text-[#b91c1c]">לא הצלחנו לטעון את המענקים</p>
+              <p className="text-[13px] mt-1 text-[#6b7280]" dir="ltr">{(error as Error)?.message}</p>
+              <button onClick={() => refetch()} className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1e40af] text-white text-[14px]">
+                <RefreshCw size={15} />נסו שוב
+              </button>
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-[#9ca3af]">
