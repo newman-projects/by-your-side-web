@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PhoneInput from '../components/ui/PhoneInput'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Eye, EyeOff, Loader2 } from 'lucide-react'
 import AuthShell, { GoogleIcon, WhatsAppIcon } from '../components/AuthShell'
@@ -141,8 +142,7 @@ export default function Login() {
             <>
               <p className="text-muted text-[.95rem]">הזינו את מספר הטלפון שלכם. נשלח קוד כניסה ב-WhatsApp.</p>
               <div><label className="label" htmlFor="l-phone">מספר טלפון</label>
-                <input id="l-phone" type="tel" autoComplete="tel" placeholder="050-000-0000" value={waPhone} onChange={e => setWaPhone(e.target.value)}
-                  className="input" dir="ltr" disabled={waLoading} onKeyDown={e => e.key === 'Enter' && handleWaSend()} /></div>
+                <PhoneInput id="l-phone" value={waPhone} onChange={setWaPhone} disabled={waLoading} onEnter={handleWaSend} /></div>
               {waError && (
                 <p className="error-box" role="alert">{waError}{waError.includes('להירשם') && <> <Link to="/signup" className="underline font-bold">להרשמה</Link></>}</p>
               )}

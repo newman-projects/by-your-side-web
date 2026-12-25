@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import PhoneInput from '../components/ui/PhoneInput'
 import { CheckCircle } from 'lucide-react'
 import { volunteersApi } from '../api/volunteers'
 import { PageHead } from '../components/ui/page'
@@ -65,7 +66,7 @@ export default function Volunteer() {
                   <div><label className="label" htmlFor="v-name">שם מלא</label>
                     <input id="v-name" type="text" required autoComplete="name" placeholder="ישראל ישראלי" value={form.full_name} onChange={e => setForm({ ...form, full_name: e.target.value })} className="input" /></div>
                   <div><label className="label" htmlFor="v-phone">טלפון</label>
-                    <input id="v-phone" type="tel" required autoComplete="tel" placeholder="050-0000000" value={form.phone_number} onChange={e => setForm({ ...form, phone_number: e.target.value })} className="input" dir="ltr" /></div>
+                    <PhoneInput id="v-phone" required value={form.phone_number} onChange={phone_number => setForm(f => ({ ...f, phone_number }))} /></div>
                 </div>
                 <div><label className="label" htmlFor="v-prof">מקצוע / תחום עיסוק</label>
                   <input id="v-prof" type="text" required placeholder="עורך דין, פסיכולוג, מהנדס…" value={form.profession} onChange={e => setForm({ ...form, profession: e.target.value })} className="input" /></div>

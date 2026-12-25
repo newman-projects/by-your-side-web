@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
+import PhoneInput from '../components/ui/PhoneInput'
 import { useLocation } from 'react-router-dom'
 import { Phone, Mail, MapPin, Clock, CheckCircle } from 'lucide-react'
 import { contactApi } from '../api/contact'
@@ -63,7 +64,7 @@ export default function Contact() {
                   <div><label className="label" htmlFor="c-name">שם מלא</label>
                     <input id="c-name" type="text" required autoComplete="name" placeholder="ישראל ישראלי" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="input" /></div>
                   <div><label className="label" htmlFor="c-phone">טלפון <span className="text-muted font-normal">(לא חובה)</span></label>
-                    <input id="c-phone" type="tel" autoComplete="tel" placeholder="050-0000000" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="input" dir="ltr" /></div>
+                    <PhoneInput id="c-phone" value={form.phone} onChange={phone => setForm(f => ({ ...f, phone }))} /></div>
                 </div>
                 <div><label className="label" htmlFor="c-email">אימייל</label>
                   <input id="c-email" type="email" required autoComplete="email" placeholder="name@example.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="input" dir="ltr" /></div>

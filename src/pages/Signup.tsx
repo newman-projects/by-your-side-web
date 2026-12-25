@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PhoneInput from '../components/ui/PhoneInput'
 import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, CheckCircle, Loader2 } from 'lucide-react'
 import AuthShell, { GoogleIcon, WhatsAppIcon } from '../components/AuthShell'
@@ -175,7 +176,7 @@ export default function Signup() {
               <div><label className="label" htmlFor="sw-email">אימייל <span className="text-muted font-normal">(לא חובה)</span></label>
                 <input id="sw-email" type="email" autoComplete="email" placeholder="name@example.com" value={waForm.email} onChange={e => setWaForm({ ...waForm, email: e.target.value })} className="input" dir="ltr" disabled={waLoading} /></div>
               <div><label className="label" htmlFor="sw-phone">מספר WhatsApp</label>
-                <input id="sw-phone" type="tel" autoComplete="tel" placeholder="050-000-0000" value={waForm.phone} onChange={e => setWaForm({ ...waForm, phone: e.target.value })} className="input" dir="ltr" disabled={waLoading} /></div>
+                <PhoneInput id="sw-phone" value={waForm.phone} onChange={phone => setWaForm(f => ({ ...f, phone }))} disabled={waLoading} /></div>
               {waError && <p className="error-box" role="alert">{waError}{waError.includes('להתחבר') && <> <Link to="/login" className="underline font-bold">לכניסה</Link></>}</p>}
               <button type="button" onClick={handleWaSubmit} disabled={!waForm.full_name || !waForm.phone || waLoading} className="btn btn-green btn-block btn-lg">
                 {waLoading ? <Loader2 size={18} className="animate-spin" /> : <WhatsAppIcon />}{waLoading ? 'שולח…' : 'שליחת קוד'}

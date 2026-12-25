@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import PhoneInput from '../components/ui/PhoneInput'
 import { useNavigate, Link } from 'react-router-dom'
 import Loading from '../components/ui/Loading'
 import { WHATSAPP_URL } from '../components/ui/PhoneContactModal'
@@ -119,7 +120,7 @@ export default function Profile() {
               <div><label className="label" htmlFor="p-name">שם מלא</label>
                 <input id="p-name" type="text" required autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} className="input" disabled={saving} /></div>
               <div><label className="label" htmlFor="p-phone">מספר טלפון</label>
-                <input id="p-phone" type="tel" autoComplete="tel" value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} className="input" placeholder="050-000-0000" dir="ltr" disabled={saving} /></div>
+                <PhoneInput id="p-phone" value={phoneNumber} onChange={setPhoneNumber} disabled={saving} /></div>
               <div><label className="label" htmlFor="p-email">אימייל</label>
                 <input id="p-email" type="email" value={user.email ?? ''} className="input" dir="ltr" disabled readOnly />
                 <p className="hint">לשינוי כתובת האימייל פנו לצוות.</p></div>
