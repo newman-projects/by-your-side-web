@@ -1,0 +1,180 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>בית — לצדכם</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../motion.css"><script src="../shared.js"></script><script src="../motion.js"></script>
+<style>
+.hero { padding: 72px 0 56px; }
+.hero .g12 { align-items: center; }
+.hero h1 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.02; }
+.hero .actions { display: flex; gap: 14px; margin-top: 36px; align-items: center; }
+.trust { display: flex; gap: 22px; margin-top: 32px; font-size: var(--step-sm); color: var(--text-muted); }
+.trust span { display: inline-flex; gap: 6px; align-items: center; }
+.trust .icon { width: 16px; height: 16px; color: var(--success); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; }
+.steps li { list-style: none; counter-increment: s; padding-top: 18px; border-top: 2px solid var(--text); position: relative; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-display); font-size: 44px; color: var(--accent); line-height: 1; display: block; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.dark { background: var(--ink-2); color: #e6ecf4; }
+.dark .muted, .dark .meta { color: #9fb0c8; }
+.quote-big { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.32; max-width: 26ch; color: #fff; }
+.qmark { font-family: var(--font-display); font-size: 160px; line-height: .6; color: var(--warm); display: block; height: 70px; }
+.web-row { display: grid; grid-template-columns: 96px 1fr 160px; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); align-items: center; transition: background .3s; }
+.web-row:hover { background: var(--surface-elevated); }
+.date .d { font-family: var(--font-display); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.date .m { font-size: var(--step-xs); color: var(--text-muted); }
+.plan { padding: 28px; border-top: 2px solid var(--text); border-radius: 0 0 var(--r-md) var(--r-md); }
+.plan .price { font-family: var(--font-display); font-size: 40px; line-height: 1; margin: 14px 0 4px; }
+.plan.feat { border-top-color: var(--accent); background: var(--surface-elevated); }
+.art-card { display: block; }
+.art-card .photo { transition: transform .6s var(--ease-out); }
+.art-card:hover .photo { transform: scale(.985); }
+.art-card:hover h3 { color: var(--accent); }
+.big-cta { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 8rem); line-height: .95; letter-spacing: -0.03em; color: #fff; }
+.big-cta em { font-style: normal; color: var(--warm); }
+</style></head>
+<body data-nav="home">
+<div id="header"></div>
+
+<section class="hero"><div class="wrap g12">
+  <div class="s7">
+    <p class="eyebrow rv-me"><span class="live">קבוצה בתל אביב הערב, 19:30 · נשארו 4 מקומות</span></p>
+    <h1 class="display" style="margin-top:20px">אתם לא לבד<br><span class="rot"><span>בגירושין.</span><span>בבית המשפט.</span><span>בלילות הקשים.</span><span>מול הילדים.</span></span></h1>
+    <p class="lead rv-me" style="margin-top:24px">עובדים סוציאליים, פסיכולוגים ומשפטנים מלווים אבות בכל שלב — מהשיחה הראשונה ועד חזרה לשגרה עם הילדים. <span class="mark">ייעוץ ראשוני ללא עלות.</span></p>
+    <div class="actions rv-me">
+      <a class="btn btn-primary" href="#">קביעת שיחת היכרות <span data-i="arrow"></span></a>
+      <a class="btn btn-secondary" href="#"><span data-i="phone"></span><span class="num">052-7090457</span></a>
+    </div>
+    <div class="trust rv-me"><span><span data-i="check"></span>דיסקרטי לחלוטין</span><span><span data-i="check"></span>עמותה רשומה</span><span><span data-i="check"></span>מלגות למי שצריך</span></div>
+  </div>
+  <div class="s5">
+    <div class="hero-art">
+      <svg class="paths" viewBox="0 0 400 460" preserveAspectRatio="none">
+        <path class="p" pathLength="1" stroke="#8cb43c" d="M-20 400 C 80 380, 90 260, 170 250 S 300 150, 420 60"/>
+        <path class="p p3" pathLength="1" stroke="#4a9be0" d="M-20 445 C 95 425, 125 305, 200 295 S 330 195, 420 108"/>
+        <path class="p p2" pathLength="1" stroke="#f0962e" d="M-20 430 C 90 410, 110 290, 190 280 S 320 180, 420 92"/>
+        <path class="flow" pathLength="1" stroke="#ffffff" d="M-20 415 C 85 395, 100 275, 180 265 S 310 165, 420 76"/>
+      </svg>
+      <div class="chip" style="top:32px;right:28px"><span class="meta">אבות שליווינו</span><b>2,000+</b></div>
+      <div class="chip" style="top:190px;left:24px"><span class="live" style="font-weight:600">המוקד פתוח הערב</span><span class="meta">20:00–00:00</span></div>
+      <div class="chip" style="bottom:28px;right:40px"><span class="meta">חזרו לתפקוד הורי מלא</span><b>85%</b></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="marquee"><div class="track">
+  <span>תל אביב</span><span>ירושלים</span><span>חיפה</span><span>בני ברק</span><span>ראשון לציון</span><span>רמת גן</span><span>מודיעין</span><span>פרדס חנה</span><span>טבריה</span><span>גוש עציון</span><span>נהריה</span>
+  <span>תל אביב</span><span>ירושלים</span><span>חיפה</span><span>בני ברק</span><span>ראשון לציון</span><span>רמת גן</span><span>מודיעין</span><span>פרדס חנה</span><span>טבריה</span><span>גוש עציון</span><span>נהריה</span>
+</div></div>
+
+<div class="wrap" style="margin-top:56px">
+  <div class="stats">
+    <div class="stat"><div class="v">2,000+</div><div class="l">אבות וגברים שליווינו</div></div>
+    <div class="stat"><div class="v">11</div><div class="l">ערים עם סניף או קבוצה</div></div>
+    <div class="stat"><div class="v">10+</div><div class="l">שנות פעילות</div></div>
+    <div class="stat"><div class="v">50+</div><div class="l">מטפלים ומתנדבים</div></div>
+  </div>
+</div>
+
+<section class="section" style="border:0"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow"><span class="idx">01</span> שירותים</p><h2 class="h2" style="margin-top:10px">במה אנחנו <span class="mark">עוזרים</span></h2></div>
+    <p class="lead muted" style="padding-top:34px">כל שירות מתחיל בשיחה. רוב האבות מתחילים בייעוץ אישי ובקבוצת תמיכה.</p>
+  </div>
+  <div class="index-list">
+    <a class="index-row"><span class="n">01</span><span class="h3">ייעוץ אישי</span><span class="muted">פגישות אחד-על-אחד עם עובד סוציאלי מוסמך, פנים מול פנים או בווידאו.</span><span class="go">לפרטים ←</span></a>
+    <a class="index-row"><span class="n">02</span><span class="h3">ייעוץ משפטי</span><span class="muted">פגישה ראשונה ללא עלות בנושאי גירושין, משמורת, מזונות וניכור הורי.</span><span class="go">לפרטים ←</span></a>
+    <a class="index-row"><span class="n">03</span><span class="h3">קבוצות תמיכה</span><span class="muted">מפגש שבועי של 8–12 אבות עם מנחה מקצועי. פועלות ב-5 ערים.</span><span class="go">לוח קבוצות ←</span></a>
+    <a class="index-row"><span class="n">04</span><span class="h3">טיפול ושיקום</span><span class="muted">תוכנית טיפולית לגברים שחוו אלימות פיזית או רגשית במשפחה.</span><span class="go">לפרטים ←</span></a>
+    <a class="index-row"><span class="n">05</span><span class="h3">סדנאות והרצאות</span><span class="muted">הורות משותפת, ניהול כספים אחרי גירושין, תקשורת עם הילדים.</span><span class="go">לפרטים ←</span></a>
+    <a class="index-row"><span class="n">06</span><span class="h3">ווביינרים</span><span class="muted">מפגשים מקוונים עם מומחים, פתוחים לכל אב מכל מקום בארץ.</span><span class="go">ללוח המפגשים ←</span></a>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow"><span class="idx">02</span> ההשפעה</p><h2 class="h2" style="margin-top:10px">יותר אבות מוצאים אותנו כל שנה</h2></div>
+    <p class="lead muted" style="padding-top:34px">מספר האבות בליווי פעיל, ומה הביא אותם אלינו. הנתונים מתעדכנים מהמערכת.</p>
+  </div>
+  <div class="g12">
+    <div class="s7 panel"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="h3">אבות בליווי פעיל</h3><span class="tag green">+24% השנה</span></div>
+      <div class="lc" style="margin-top:18px" data-values="40,70,110,150,190,240,310,380,450,540,670" data-labels="2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026"></div></div>
+    <div class="s5 panel"><h3 class="h3">מה מביא אבות אלינו</h3>
+      <div class="donut" style="margin-top:18px" data-values="46,22,18,14" data-labels="הליך גירושין,משמורת והסדרי שהות,אלימות במשפחה,ניכור הורי" data-center="2,000+" data-sub="פניות"></div></div>
+  </div>
+  <p class="meta" style="margin-top:12px">נתונים להמחשה במוקאפ.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow"><span class="idx">03</span> הדרך</p><h2 class="h2" style="margin-top:10px">מה קורה אחרי שפונים</h2></div><p class="lead muted" style="padding-top:34px">שלושה צעדים. בלי טפסים ארוכים ובלי רשימות המתנה לשיחה הראשונה.</p></div>
+  <ol class="steps">
+    <li class="rv-me"><h3 class="h3">שיחה של 15 דקות</h3><p class="muted">מקשיבים, מבינים איפה אתם עומדים ומה דחוף.</p></li>
+    <li class="rv-me"><h3 class="h3">התאמה לאיש מקצוע</h3><p class="muted">עובד סוציאלי, עורך דין או מנחה קבוצה — לפי הצורך.</p></li>
+    <li class="rv-me"><h3 class="h3">ליווי לאורך הדרך</h3><p class="muted">פגישות, קבוצה שבועית ומענה בין המפגשים.</p></li>
+  </ol>
+</div></section>
+
+<section class="section dark" style="border:0"><div class="wrap g12" style="align-items:center">
+  <div class="s7">
+    <p class="eyebrow" style="color:#9fb0c8"><span class="idx" style="color:var(--warm)">04</span> מהאבות שליווינו</p>
+    <div class="carousel" style="margin-top:20px">
+      <div class="slide"><span class="qmark">״</span><blockquote class="quote-big">קבוצת התמיכה עזרה לי להבין שאני לא לבד. יצאתי עם כלים להיות אבא טוב יותר.</blockquote><p class="meta" style="margin-top:18px">אמיר ש., חיפה · קבוצת גירושין</p></div>
+      <div class="slide"><span class="qmark">״</span><blockquote class="quote-big">הייעוץ המשפטי שינה את הדרך שבה ניגשתי לדיונים על המשמורת.</blockquote><p class="meta" style="margin-top:18px">יוסי מ., ירושלים · ליווי משפטי</p></div>
+      <div class="slide"><span class="qmark">״</span><blockquote class="quote-big">קיבלתי כלים להישאר נוכח בחיים של הילדים שלי, גם כשהכל התפרק.</blockquote><p class="meta" style="margin-top:18px">דוד כ., תל אביב · ליווי אישי</p></div>
+    </div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+  <div class="s5"><div class="photo" style="height:400px" data-caption="צילום: אב ובתו, ראשון לציון"></div></div>
+</div></section>
+
+<section class="section" style="border:0"><div class="wrap g12">
+  <div class="s5">
+    <p class="eyebrow"><span class="idx">05</span> מפגשים קרובים</p>
+    <h2 class="h2" style="margin-top:10px">ווביינרים פתוחים</h2>
+    <p class="muted" style="margin-top:14px;max-width:40ch">שעה עם איש מקצוע, בזום. ההרשמה חינמית.</p>
+    <a class="link" style="display:inline-block;margin-top:22px" href="#">כל המפגשים</a>
+  </div>
+  <div class="s7">
+    <div class="web-row rule"><div class="date"><div class="d">08</div><div class="m">ינואר · 20:30</div></div><div><b>משמורת משותפת: מה בית המשפט בודק</b><p class="meta">עו״ד מיכל לוי · 60 דקות · <span class="tag clay">142 נרשמו</span></p></div><a class="btn btn-sm btn-primary" style="justify-self:end">הרשמה</a></div>
+    <div class="web-row"><div class="date"><div class="d">15</div><div class="m">ינואר · 20:30</div></div><div><b>לדבר עם ילדים על הגירושין</b><p class="meta">ד״ר אורי כהן, פסיכולוג · 45 דקות</p></div><a class="btn btn-sm btn-secondary" style="justify-self:end">הרשמה</a></div>
+    <div class="web-row"><div class="date"><div class="d">22</div><div class="m">ינואר · 20:00</div></div><div><b>תקציב חדש אחרי פרידה</b><p class="meta">רו״ח נועם בר · 60 דקות</p></div><a class="btn btn-sm btn-secondary" style="justify-self:end">הרשמה</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow"><span class="idx">06</span> מאמרים</p><h2 class="h2" style="margin-top:10px">ידע שכדאי שיהיה לכם</h2></div>
+    <p class="lead muted" style="padding-top:34px">נכתבים על ידי אנשי המקצוע שלנו. בלי ז׳רגון.</p>
+  </div>
+  <div class="g12">
+    <a class="s7 art-card"><div class="photo" style="height:360px" data-caption="צילום: מפגש אבות וילדים"></div>
+      <p class="meta" style="margin-top:18px">משפט · 12 דקות קריאה</p>
+      <h3 class="h2" style="margin-top:6px;font-size:var(--step-2xl);transition:color .3s">הסדרי שהות: איך מכינים תוכנית הורות שבית המשפט יקבל</h3></a>
+    <div class="s5">
+      <a class="index-row" style="grid-template-columns:1fr auto;padding-block:22px"><div><p class="meta">רגש · 7 דקות</p><h3 class="h3" style="margin-top:4px">השבוע הראשון אחרי שעזבתם את הבית</h3></div><span class="go">←</span></a>
+      <a class="index-row" style="grid-template-columns:1fr auto;padding-block:22px"><div><p class="meta">כלכלה · 9 דקות</p><h3 class="h3" style="margin-top:4px">מזונות: איך מחושב הסכום</h3></div><span class="go">←</span></a>
+      <a class="index-row" style="grid-template-columns:1fr auto;padding-block:22px"><div><p class="meta">ילדים · 6 דקות</p><h3 class="h3" style="margin-top:4px">ניכור הורי: סימנים מוקדמים</h3></div><span class="go">←</span></a>
+      <a class="link" style="display:inline-block;margin-top:22px" href="#">לכל המאמרים</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow"><span class="idx">07</span> מסלולי ליווי</p><h2 class="h2" style="margin-top:10px">כמה זה עולה</h2></div>
+    <p class="lead muted" style="padding-top:34px">השיחה הראשונה תמיד ללא עלות. למי שמתקשה — יש מלגות מקרן התרומות.</p>
+  </div>
+  <div class="g12">
+    <div class="s4 plan"><p class="meta">מתחילים</p><h3 class="h3">פגישת ייעוץ בודדת</h3><div class="price">₪250</div><p class="meta">לפגישה של 50 דקות</p><a class="btn btn-secondary btn-sm" style="margin-top:22px">הוספה לסל</a></div>
+    <div class="s4 plan feat"><p class="meta" style="color:var(--accent);font-weight:600">המסלול הנפוץ</p><h3 class="h3">ליווי חודשי</h3><div class="price">₪800</div><p class="meta">4 פגישות + קבוצה שבועית</p><a class="btn btn-primary btn-sm" style="margin-top:22px">הוספה לסל</a></div>
+    <div class="s4 plan"><p class="meta">לפני דיון</p><h3 class="h3">ליווי משפטי ממוקד</h3><div class="price">₪1,200</div><p class="meta">הכנה לדיון + 3 פגישות</p><a class="btn btn-secondary btn-sm" style="margin-top:22px">הוספה לסל</a></div>
+  </div>
+</div></section>
+
+<section class="section dark" style="border:0;padding:96px 0"><div class="wrap">
+  <p class="big-cta rv-me">אף אב<br>לא צריך לעבור את זה <em>לבד.</em></p>
+  <div class="g12" style="margin-top:40px;align-items:end">
+    <p class="s7" style="color:#c9d3e1;font-size:var(--step-lg);max-width:52ch">₪150 מממנים מפגש קבוצה שלם לשמונה אבות. אפשר לתרום פעם אחת או כל חודש — או להתנדב עם המקצוע שלכם.</p>
+    <div class="s5" style="display:flex;gap:12px;justify-content:flex-end"><a class="btn btn-primary">תרומה <span data-i="arrow"></span></a><a class="btn" style="border-color:#5b6678;color:#fff">התנדבות</a></div>
+  </div>
+</div></section>
+<div class="marquee ink"><div class="track"><span>ידיעות אחרונות</span><span>ערוץ 13</span><span>מאקו</span><span>הארץ</span><span>כאן 11</span><span>גלובס</span><span>ידיעות אחרונות</span><span>ערוץ 13</span><span>מאקו</span><span>הארץ</span><span>כאן 11</span><span>גלובס</span></div></div>
+
+<div id="footer"></div>
+</body></html>

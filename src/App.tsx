@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import NotFound from './pages/NotFound'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -38,8 +39,6 @@ export default function App() {
       {/* Full-screen pages — no layout */}
       <Route path="/chat" element={<Chat />} />
       <Route path="/chat/:id" element={<Chat />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/cart" element={<Cart />} />
 
       {/* Admin — no layout */}
       <Route path="/admin" element={<AdminHub />} />
@@ -69,18 +68,11 @@ export default function App() {
               <Route path="/guides" element={<Guides />} />
               <Route path="/media" element={<Media />} />
               <Route path="/emergency" element={<Emergency />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/cart" element={<Cart />} />
               <Route
                 path="*"
-                element={
-                  <div dir="rtl" className="min-h-[60vh] flex items-center justify-center text-center px-4">
-                    <div>
-                      <h1 className="text-[80px] font-bold text-[#1e40af] mb-4">404</h1>
-                      <p className="text-[20px] text-[#1f2937] mb-2">הדף לא נמצא</p>
-                      <p className="text-[#6b7280] mb-8">הדף שחיפשתם אינו קיים.</p>
-                      <a href="/" className="btn btn-blue">חזרה לדף הבית</a>
-                    </div>
-                  </div>
-                }
+                element={<NotFound />}
               />
             </Routes>
           </Layout>

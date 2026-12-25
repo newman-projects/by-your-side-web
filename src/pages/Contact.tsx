@@ -1,194 +1,108 @@
-import { useState } from 'react'
-import { Phone, Mail, MapPin, Clock, CheckCircle, Navigation } from 'lucide-react'
+import { useState, type FormEvent, type ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
+import { Phone, Mail, MapPin, Clock, CheckCircle } from 'lucide-react'
 import { contactApi } from '../api/contact'
-import PhoneContactModal from '../components/ui/PhoneContactModal'
+import PhoneContactModal, { PHONE_DISPLAY } from '../components/ui/PhoneContactModal'
+import { isOfficeOpen, OFFICE_EMAIL } from '../components/layout/Footer'
+import { PageHead } from '../components/ui/page'
 
 const MAPS_URL = 'https://maps.google.com/?q=מצדה+9,+בני+ברק,+ישראל'
-const EMAIL_HREF = 'mailto:office.letsidchem@gmail.com'
+const topics = ['ייעוץ אישי', 'ייעוץ משפטי', 'קבוצת תמיכה', 'אחר']
 
-function isOfficeOpen(): boolean {
-  const now = new Date()
-  const day = now.getDay() // 0=Sun … 4=Thu are workdays in Israel
-  const mins = now.getHours() * 60 + now.getMinutes()
-  return day >= 0 && day <= 4 && mins >= 510 && mins < 870 // 08:30–14:30
+function InfoRow({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[28px_1fr] gap-3.5 py-5 border-b border-line">
+      <span className="text-brand mt-0.5">{icon}</span>
+      <div><b className="block">{title}</b>{children}</div>
+    </div>
+  )
 }
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
+  const location = useLocation()
+  const preset = (location.state as { topic?: string } | null)?.topic
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: preset ? `אשמח לשמוע על ${preset}.` : '' })
+  const [topic, setTopic] = useState(preset ? 'קבוצת תמיכה' : '')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
   const [showPhone, setShowPhone] = useState(false)
   const open = isOfficeOpen()
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault(); setLoading(true); setError('')
-    try { await contactApi.submit(form); setSuccess(true); setForm({ name: '', email: '', phone: '', message: '' }) }
-    catch (err: unknown) { setError(err instanceof Error ? err.message : 'שגיאה בשליחת הטופס. נסו שוב.') }
-    finally { setLoading(false) }
+    try {
+      const message = topic ? `[${topic}] ${form.message}` : form.message
+      await contactApi.submit({ ...form, message })
+      setSuccess(true)
+      setForm({ name: '', email: '', phone: '', message: '' }); setTopic('')
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'שגיאה בשליחת הטופס. נסו שוב.')
+    } finally { setLoading(false) }
   }
 
   return (
-    <div dir="rtl" className="bg-white min-h-screen">
-      {/* Hero */}
-      <section className="relative bg-[#F8FAFF] overflow-hidden pt-28 pb-16">
-        <div className="blob w-96 h-96 bg-[#dbeafe]/60 -top-20 -right-20" />
-        <div className="blob w-64 h-64 bg-[#ede9fe]/40 bottom-0 left-10" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
-          <p className="section-eyebrow mb-3">צרו קשר</p>
-          <h1 className="section-heading mb-4">אנחנו כאן בשבילכם</h1>
-          <p className="section-lead max-w-xl mx-auto">
-            פנו אלינו בכל שאלה. נחזור אליכם בהקדם האפשרי.
-          </p>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 40" className="w-full block" preserveAspectRatio="none" style={{ height: 40 }}>
-            <path d="M0,40 C480,0 960,0 1440,40 L1440,40 L0,40 Z" fill="white" />
-          </svg>
-        </div>
-      </section>
+    <div>
+      <PageHead eyebrow="צרו קשר" title="ספרו לנו מה קורה. נחזור אליכם בהקדם."
+        lead="הפנייה דיסקרטית. אפשר לכתוב כמה מילים בלבד — את השאר נשאל בטלפון." />
 
-      {/* Content */}
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-
-            {/* Info */}
-            <div className="lg:col-span-2 space-y-4">
-              <h2 className="text-[20px] font-black text-[#111827] mb-6">פרטי התקשרות</h2>
-
-              {/* Phone */}
-              <button
-                onClick={() => setShowPhone(true)}
-                className="card card-accent p-4 flex items-start gap-4 w-full text-right hover:border-[#1e40af] transition-colors"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#dbeafe] flex items-center justify-center flex-shrink-0">
-                  <Phone size={16} className="text-[#1e40af]" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-[#9ca3af] font-semibold uppercase tracking-wider mb-0.5">טלפון</p>
-                  <p className="text-[14px] font-semibold text-[#111827]">052-7090457</p>
-                  <p className="text-[12px] text-[#1e40af] mt-0.5">לחצו להתקשרות או WhatsApp</p>
-                </div>
-              </button>
-
-              {/* Email */}
-              <div className="card card-accent p-4 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#dbeafe] flex items-center justify-center flex-shrink-0">
-                  <Mail size={16} className="text-[#1e40af]" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-[#9ca3af] font-semibold uppercase tracking-wider mb-1">אימייל</p>
-                  <a href={EMAIL_HREF}
-                     className="text-[14px] font-semibold text-[#111827] hover:text-[#1e40af] transition-colors break-all">
-                    office.letsidchem@gmail.com
-                  </a>
-                </div>
+      <section className="section">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10">
+          <div className="panel" data-no-reveal>
+            {success ? (
+              <div className="text-center py-14" role="status">
+                <span className="w-16 h-16 rounded-full bg-success-soft text-success flex items-center justify-center mx-auto mb-5"><CheckCircle size={32} /></span>
+                <h2 className="h2">ההודעה נשלחה</h2>
+                <p className="text-muted mt-2">ניצור איתכם קשר בהקדם האפשרי.</p>
+                <button onClick={() => setSuccess(false)} className="btn btn-secondary mt-7">שליחת הודעה נוספת</button>
               </div>
-
-              {/* Location */}
-              <div className="card card-accent p-4 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#dbeafe] flex items-center justify-center flex-shrink-0">
-                  <MapPin size={16} className="text-[#1e40af]" />
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <h2 className="h3">השארת פרטים</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div><label className="label" htmlFor="c-name">שם מלא</label>
+                    <input id="c-name" type="text" required autoComplete="name" placeholder="ישראל ישראלי" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="input" /></div>
+                  <div><label className="label" htmlFor="c-phone">טלפון <span className="text-muted font-normal">(לא חובה)</span></label>
+                    <input id="c-phone" type="tel" autoComplete="tel" placeholder="050-0000000" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="input" dir="ltr" /></div>
                 </div>
-                <div>
-                  <p className="text-[11px] text-[#9ca3af] font-semibold uppercase tracking-wider mb-1">כתובת ראשית</p>
-                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer"
-                     className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111827] hover:text-[#1e40af] transition-colors">
-                    מצדה 9, בני ברק
-                    <Navigation size={13} className="text-[#1e40af]" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Hours */}
-              <div className="card card-accent p-4 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#dbeafe] flex items-center justify-center flex-shrink-0">
-                  <Clock size={16} className="text-[#1e40af]" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-[11px] text-[#9ca3af] font-semibold uppercase tracking-wider mb-1">שעות פעילות</p>
-                  <div className="flex items-center gap-2 flex-wrap mb-2">
-                    <p className="text-[14px] font-semibold text-[#111827]">א׳–ה׳, 08:30–14:30</p>
-                    <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${open ? 'bg-[#d1fae5] text-[#059669]' : 'bg-red-50 text-red-600'}`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${open ? 'bg-[#059669]' : 'bg-red-500'}`} />
-                      {open ? 'פתוח כעת' : 'סגור כעת'}
-                    </span>
+                <div><label className="label" htmlFor="c-email">אימייל</label>
+                  <input id="c-email" type="email" required autoComplete="email" placeholder="name@example.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="input" dir="ltr" /></div>
+                <fieldset>
+                  <legend className="label">במה נוכל לעזור?</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {topics.map(t => (
+                      <button key={t} type="button" onClick={() => setTopic(topic === t ? '' : t)} aria-pressed={topic === t}
+                        className={`tag !text-[.85rem] !py-1.5 !px-3.5 transition-colors ${topic === t ? 'tag-ink' : 'hover:bg-line'}`}>{t}</button>
+                    ))}
                   </div>
-                  {!open && (
-                    <button
-                      onClick={() => setShowPhone(true)}
-                      className="inline-flex items-center gap-2 text-[12px] font-bold text-white bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-xl transition-colors"
-                    >
-                      <Phone size={12} /> קו חירום: 052-7090457
-                    </button>
-                  )}
+                </fieldset>
+                <div><label className="label" htmlFor="c-msg">הודעה</label>
+                  <textarea id="c-msg" required rows={5} placeholder="כמה מילים על המצב…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="input" />
+                  <p className="hint">אין צורך לשתף פרטים מזהים של הילדים.</p></div>
+                {error && <p className="error-box" role="alert">{error}</p>}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <span className="meta">הפרטים נשמרים בסודיות ולא מועברים לגורמים חיצוניים.</span>
+                  <button type="submit" disabled={loading} className="btn btn-primary">{loading ? 'שולח…' : 'שליחה'}</button>
                 </div>
-              </div>
+              </form>
+            )}
+          </div>
 
-              <div className="bg-gradient-to-br from-[#1e40af] to-[#2563eb] rounded-2xl p-5 text-white mt-2">
-                <p className="text-[13px] font-bold mb-1">סניפים ברחבי הארץ</p>
-                <p className="text-white/70 text-[12px] leading-relaxed">
-                  בני ברק • ראשון לציון • ירושלים • תל אביב • רמת גן • טבריה • מודיעין ועוד
-                </p>
-              </div>
+          <div>
+            <div className="rule-top">
+              <InfoRow icon={<Phone size={20} />} title="טלפון ו-WhatsApp">
+                <button onClick={() => setShowPhone(true)} className="ltr font-[family-name:var(--font-display)] font-semibold text-[1.4rem] hover:text-brand transition-colors">{PHONE_DISPLAY}</button>
+              </InfoRow>
+              <InfoRow icon={<Mail size={20} />} title="אימייל"><a href={`mailto:${OFFICE_EMAIL}`} className="text-muted hover:text-brand break-all">{OFFICE_EMAIL}</a></InfoRow>
+              <InfoRow icon={<MapPin size={20} />} title="משרד ראשי"><a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-brand">מצדה 9, בני ברק — ניווט</a></InfoRow>
+              <InfoRow icon={<Clock size={20} />} title="שעות פעילות">
+                <p className="text-muted">א׳–ה׳, 08:30–14:30 <span className={`tag mr-1.5 ${open ? 'tag-green' : 'tag-red'}`}>{open ? 'פתוח עכשיו' : 'סגור עכשיו'}</span></p>
+              </InfoRow>
+              <InfoRow icon={<MapPin size={20} />} title="סניפים"><p className="text-muted">בני ברק · ראשון לציון · ירושלים · תל אביב · רמת גן · טבריה · מודיעין ועוד</p></InfoRow>
             </div>
-
-            {/* Form */}
-            <div className="lg:col-span-3">
-              {success ? (
-                <div className="text-center py-20">
-                  <div className="w-16 h-16 bg-[#d1fae5] rounded-full flex items-center justify-center mx-auto mb-5">
-                    <CheckCircle size={32} className="text-[#059669]" />
-                  </div>
-                  <h3 className="text-[22px] font-black text-[#111827] mb-2">ההודעה נשלחה!</h3>
-                  <p className="text-[#6b7280] text-[15px]">ניצור איתכם קשר בהקדם האפשרי.</p>
-                  <button onClick={() => setSuccess(false)} className="btn btn-blue mt-8">
-                    שלחו הודעה נוספת
-                  </button>
-                </div>
-              ) : (
-                <div className="bg-[#F8FAFF] rounded-3xl p-8 border border-[#dbeafe]">
-                  <h2 className="text-[20px] font-black text-[#111827] mb-6">השאירו פרטים</h2>
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="label">שם מלא *</label>
-                        <input type="text" required placeholder="ישראל ישראלי"
-                          value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-                          className="input bg-white" />
-                      </div>
-                      <div>
-                        <label className="label">טלפון</label>
-                        <input type="tel" placeholder="050-0000000"
-                          value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })}
-                          className="input bg-white" dir="ltr" />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="label">אימייל *</label>
-                      <input type="email" required placeholder="you@example.com"
-                        value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-                        className="input bg-white" dir="ltr" />
-                    </div>
-                    <div>
-                      <label className="label">הודעה *</label>
-                      <textarea required rows={5} placeholder="ספרו לנו במה תרצו עזרה..."
-                        value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
-                        className="input bg-white resize-none" />
-                    </div>
-                    {error && (
-                      <div className="bg-red-50 border border-red-100 text-red-600 text-[13px] px-4 py-3 rounded-xl">{error}</div>
-                    )}
-                    <button type="submit" disabled={loading} className="btn btn-blue w-full justify-center disabled:opacity-60">
-                      {loading ? 'שולח...' : 'שלח הודעה'}
-                    </button>
-                    <p className="text-[11px] text-[#9ca3af] text-center">
-                      פרטיכם נשמרים בסודיות ולא יועברו לגורמים חיצוניים
-                    </p>
-                  </form>
-                </div>
-              )}
+            <div className="mt-6 rounded-xl p-5 bg-warm-soft border border-[#f6cf9f]">
+              <b>במצב חירום?</b>
+              <p className="text-[.9rem] mt-1">קו התמיכה פתוח א׳–ה׳ 20:00–00:00. בסכנה מיידית — משטרה <span className="ltr font-bold">100</span>.</p>
             </div>
           </div>
         </div>

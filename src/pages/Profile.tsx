@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import Loading from '../components/ui/Loading'
+import { WHATSAPP_URL } from '../components/ui/PhoneContactModal'
 import { Loader2, LogOut, Camera, CheckCircle2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../api/client'
@@ -31,13 +33,7 @@ export default function Profile() {
     }
   }, [user, loading, navigate])
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFF] flex items-center justify-center">
-        <Loader2 size={28} className="animate-spin text-[#1e40af]" />
-      </div>
-    )
-  }
+  if (loading) return <Loading fullScreen />
 
   if (!user) return null
 
@@ -88,141 +84,65 @@ export default function Profile() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen relative flex items-center justify-center px-4 py-12 overflow-hidden">
-      <div className="absolute inset-0 bg-[#F8FAFF]" />
-      <div className="blob w-[500px] h-[500px] bg-[#dbeafe]/60 -top-20 -right-20" />
-      <div className="blob w-[350px] h-[350px] bg-[#ede9fe]/50 bottom-0 left-0" />
-
-      <div className="relative w-full max-w-lg">
-        <div className="bg-white rounded-3xl shadow-2xl border border-[#dbeafe] overflow-hidden">
-
-          {/* Blue header */}
-          <div className="bg-gradient-to-br from-[#1e40af] to-[#2563eb] px-8 pt-8 pb-14 text-center relative">
-            <h1 className="text-[22px] font-black text-white">הפרופיל שלי</h1>
-            <p className="text-white/70 text-[14px] mt-1">{user.email}</p>
-          </div>
-
-          {/* Avatar — overlaps header */}
-          <div className="flex justify-center -mt-10 mb-2 relative z-10">
-            <div className="relative group">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={avatarUploading}
-                className="w-20 h-20 rounded-full border-4 border-white shadow-lg overflow-hidden bg-[#1e40af] flex items-center justify-center focus:outline-none"
-                title="שנה תמונת פרופיל"
-              >
-                {avatarUploading ? (
-                  <Loader2 size={22} className="animate-spin text-white" />
-                ) : localAvatarUrl ? (
-                  <img src={localAvatarUrl} alt="avatar" className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-[26px] font-black text-white select-none">{initials || '?'}</span>
-                )}
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
-                  <Camera size={18} className="text-white" />
-                </div>
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleAvatarChange}
-              />
-            </div>
-          </div>
-
-          {/* Name + admin badge */}
-          <div className="text-center mb-6 px-8">
-            <p className="text-[18px] font-bold text-[#1e1b4b]">{displayName}</p>
-            {user.is_admin && (
-              <span className="inline-flex items-center mt-1.5 px-3 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338ca] text-[12px] font-semibold">
-                מנהל
-              </span>
-            )}
-          </div>
-
-          <div className="px-8 pb-8">
-
-            {/* Success banner */}
-            {saved && (
-              <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-[13px] px-4 py-3 rounded-xl mb-5">
-                <CheckCircle2 size={16} className="shrink-0" />
-                הפרופיל עודכן בהצלחה
-              </div>
-            )}
-
-            {/* Edit form */}
-            <form onSubmit={handleSave} className="space-y-4">
-              <div>
-                <label className="label">שם מלא</label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={e => setFullName(e.target.value)}
-                  className="input"
-                  placeholder="ישראל ישראלי"
-                  disabled={saving}
-                />
-              </div>
-              <div>
-                <label className="label">מספר טלפון</label>
-                <input
-                  type="tel"
-                  value={phoneNumber}
-                  onChange={e => setPhoneNumber(e.target.value)}
-                  className="input"
-                  placeholder="+972 50 000 0000"
-                  dir="ltr"
-                  disabled={saving}
-                />
-              </div>
-
-              {saveError && (
-                <div className="bg-red-50 border border-red-100 text-red-600 text-[13px] px-4 py-3 rounded-xl">
-                  {saveError}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={saving}
-                className="btn btn-blue w-full justify-center disabled:opacity-60"
-              >
-                {saving ? <Loader2 size={16} className="animate-spin" /> : null}
-                {saving ? 'שומר...' : 'שמור שינויים'}
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="border-t border-[#f3f4f6] my-6" />
-
-            {/* Password section */}
-            <div className="bg-[#F8FAFF] border border-[#dbeafe] rounded-2xl px-4 py-4">
-              <p className="text-[13px] font-semibold text-[#374151] mb-1">שינוי סיסמה</p>
-              <p className="text-[13px] text-[#6b7280]">
-                לשינוי סיסמה, צרו קשר דרך WhatsApp
-              </p>
-            </div>
-
-            {/* Divider */}
-            <div className="border-t border-[#f3f4f6] my-6" />
-
-            {/* Logout */}
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-2xl border-2 border-red-200 text-red-500 font-semibold text-[14px] hover:bg-red-50 hover:border-red-300 transition-all"
-            >
-              <LogOut size={16} />
-              יציאה מהחשבון
+    <div>
+      <section className="page-head" style={{ paddingBottom: 32 }}>
+        <div className="wrap flex flex-col sm:flex-row sm:items-end gap-6">
+          <div className="relative group">
+            <button type="button" onClick={() => fileInputRef.current?.click()} disabled={avatarUploading} aria-label="החלפת תמונת פרופיל"
+              className="w-24 h-24 rounded-full overflow-hidden bg-navy text-white flex items-center justify-center ring-4 ring-elevated shadow-lg">
+              {avatarUploading ? <Loader2 size={24} className="animate-spin" />
+                : localAvatarUrl ? <img src={localAvatarUrl} alt="" className="w-full h-full object-cover" />
+                : <span className="font-[family-name:var(--font-display)] font-semibold text-[2rem] select-none">{initials || '?'}</span>}
+              <span className="absolute inset-0 bg-navy/50 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity rounded-full"><Camera size={20} /></span>
             </button>
+            <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
+          </div>
+          <div className="flex-1">
+            <p className="eyebrow">החשבון שלי</p>
+            <h1 className="display !text-[clamp(2rem,4vw,3rem)] mt-2">{displayName || 'הפרופיל שלי'}</h1>
+            <p className="meta mt-1.5"><span className="ltr">{user.email}</span>{user.is_admin && <span className="tag tag-brand mr-2">מנהל</span>}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/cart" className="btn btn-secondary btn-sm">הסל שלי</Link>
+            <Link to="/chat" className="btn btn-secondary btn-sm">הודעות</Link>
+            {user.is_admin && <Link to="/admin" className="btn btn-secondary btn-sm">ניהול</Link>}
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="section !pt-10">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 items-start">
+          <div className="panel" data-no-reveal>
+            <h2 className="h3">פרטים אישיים</h2>
+            {saved && <p role="status" className="mt-4 flex items-center gap-2 rounded-lg px-4 py-3 bg-success-soft text-success text-[.9rem]"><CheckCircle2 size={16} />הפרופיל עודכן</p>}
+            <form onSubmit={handleSave} className="space-y-5 mt-5">
+              <div><label className="label" htmlFor="p-name">שם מלא</label>
+                <input id="p-name" type="text" required autoComplete="name" value={fullName} onChange={e => setFullName(e.target.value)} className="input" disabled={saving} /></div>
+              <div><label className="label" htmlFor="p-phone">מספר טלפון</label>
+                <input id="p-phone" type="tel" autoComplete="tel" value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} className="input" placeholder="050-000-0000" dir="ltr" disabled={saving} /></div>
+              <div><label className="label" htmlFor="p-email">אימייל</label>
+                <input id="p-email" type="email" value={user.email ?? ''} className="input" dir="ltr" disabled readOnly />
+                <p className="hint">לשינוי כתובת האימייל פנו לצוות.</p></div>
+              {saveError && <p className="error-box" role="alert">{saveError}</p>}
+              <div className="flex justify-end"><button type="submit" disabled={saving} className="btn btn-primary">{saving && <Loader2 size={16} className="animate-spin" />}{saving ? 'שומר…' : 'שמירת שינויים'}</button></div>
+            </form>
+          </div>
+
+          <div className="rule-top">
+            <div className="py-5 border-b border-line">
+              <h3 className="h3">סיסמה</h3>
+              <p className="text-muted mt-1">לשינוי סיסמה פנו אלינו ב-<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link">WhatsApp</a>.</p>
+            </div>
+            <div className="py-5 border-b border-line">
+              <h3 className="h3">תמונת פרופיל</h3>
+              <p className="text-muted mt-1">לחצו על התמונה למעלה כדי להחליף אותה.</p>
+            </div>
+            <div className="py-5">
+              <button type="button" onClick={handleLogout} className="btn btn-danger"><LogOut size={16} />יציאה מהחשבון</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

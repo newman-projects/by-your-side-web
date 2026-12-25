@@ -1,0 +1,29 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>משתמש — ניהול</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../motion.css"><script src="../shared.js"></script><script src="../motion.js"></script><script src="../admin-shell.js"></script>
+<style>.kv{display:grid;grid-template-columns:120px 1fr;padding:10px 0;border-bottom:1px solid var(--border);font-size:var(--step-sm)}.kv dt{color:var(--text-muted)}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--border-strong);position:relative}.toggle::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff}</style></head>
+<body><div class="app-shell"><aside id="admin-side" data-on="users"></aside>
+<main class="app-main">
+  <p class="crumbs">ניהול / משתמשים / יונתן כהן</p>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:14px;align-items:center"><span class="avatar" style="width:56px;height:56px;font-size:20px">יכ</span><div><h1 class="h2">יונתן כהן</h1><p class="muted">הצטרף 12.03.2025 · <span class="tag green">מסלול פעיל</span></p></div></div>
+    <div style="display:flex;gap:10px"><a class="btn btn-secondary btn-sm"><span data-i="chat"></span>הודעה</a><a class="btn btn-sm" style="border-color:#d9b2ad;color:var(--danger)">מחיקת משתמש</a></div></div>
+  <div class="g12" style="margin-top:32px">
+    <div class="s4">
+      <div class="panel"><h2 class="h3">פרטים</h2><dl style="margin-top:10px">
+        <div class="kv"><dt>אימייל</dt><dd>yonatan@example.com</dd></div><div class="kv"><dt>טלפון</dt><dd class="num" style="text-align:right">050-1234567</dd></div><div class="kv"><dt>עיר</dt><dd>תל אביב</dd></div><div class="kv" style="border:0"><dt>כניסה אחרונה</dt><dd>היום, 09:12</dd></div></dl></div>
+      <div class="panel-quiet" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:var(--step-sm)">הרשאת מנהל</b><p class="meta">גישה לכל מסכי הניהול</p></div><span class="toggle"></span></div>
+    </div>
+    <div class="s8">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div class="stat" style="padding:18px 0"><div class="v" style="font-size:28px">₪3,450</div><div class="l">שולם</div></div><div class="stat" style="padding:18px 20px"><div class="v" style="font-size:28px">₪600</div><div class="l">תרומות</div></div><div class="stat" style="padding:18px 20px"><div class="v" style="font-size:28px">3</div><div class="l">שירותים</div></div><div class="stat" style="padding:18px 20px"><div class="v" style="font-size:28px">1</div><div class="l">מאמרים</div></div></div>
+      <h2 class="h3" style="margin-top:32px">שירותים שנרכשו</h2>
+      <table class="t" style="margin-top:10px"><thead><tr><th>שירות</th><th>תאריך</th><th>סטטוס</th><th class="n">סכום</th></tr></thead><tbody>
+        <tr><td>ליווי חודשי</td><td class="num">01.12.2026</td><td><span class="tag green">פעיל</span></td><td class="n num">₪800</td></tr>
+        <tr><td>ליווי משפטי ממוקד</td><td class="num">14.06.2026</td><td><span class="tag">הושלם</span></td><td class="n num">₪1,200</td></tr>
+        <tr><td>פגישת ייעוץ בודדת</td><td class="num">20.03.2025</td><td><span class="tag">הושלם</span></td><td class="n num">₪250</td></tr></tbody></table>
+      <h2 class="h3" style="margin-top:32px">תרומות</h2>
+      <table class="t" style="margin-top:10px"><thead><tr><th>סוג</th><th>תאריך</th><th class="n">סכום</th></tr></thead><tbody>
+        <tr><td>חודשית</td><td class="num">10.12.2026</td><td class="n num">₪100</td></tr><tr><td>חד-פעמית</td><td class="num">04.09.2026</td><td class="n num">₪500</td></tr></tbody></table>
+    </div>
+  </div>
+</main></div></body></html>

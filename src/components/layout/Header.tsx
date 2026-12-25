@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { Menu, X, LogOut, ChevronDown, User, ShoppingCart, MessageCircle, Shield } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
+import { Menu, X, LogOut, ChevronDown, User, ShoppingCart, MessageCircle, Shield, Phone } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { PHONE_DISPLAY, PHONE_TEL } from '../ui/PhoneContactModal'
 
 const navLinks = [
   { label: 'בית', href: '/' },
   { label: 'אודות', href: '/about' },
   { label: 'שירותים', href: '/services' },
-  { label: 'קהילה', href: '/community' },
   { label: 'קבוצות', href: '/groups' },
+  { label: 'קהילה', href: '/community' },
   { label: 'מאמרים', href: '/articles' },
   { label: 'מדריכים', href: '/guides' },
-  { label: 'מוקד חירום', href: '/emergency' },
   { label: 'צרו קשר', href: '/contact' },
 ]
 
@@ -22,159 +22,124 @@ export default function Header() {
   const { user, logout, isAdmin } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 16)
+    const fn = () => setScrolled(window.scrollY > 40)
+    fn()
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
   useEffect(() => { setMenuOpen(false); setProfileOpen(false) }, [location.pathname])
 
-  const handleLogout = () => { logout(); navigate('/'); setProfileOpen(false) }
+  useEffect(() => {
+    if (!profileOpen) return
+    const close = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setProfileOpen(false) }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [profileOpen])
 
-  const isActive = (href: string) =>
-    href === '/' ? location.pathname === '/' : location.pathname.startsWith(href)
+  const handleLogout = () => { logout(); navigate('/'); setProfileOpen(false) }
+  const firstName = user?.full_name?.split(' ')[0] ?? user?.email ?? ''
+  const initial = user?.full_name?.charAt(0) ?? user?.email?.charAt(0) ?? '?'
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'glass border-b border-black/6 shadow-[0_1px_16px_rgba(0,0,0,0.07)]'
-          : 'bg-transparent'
-      }`}
-      dir="rtl"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between h-16">
+    <>
+      {/* support-line strip */}
+      <div className="bg-navy text-[#e6ecf4] text-[.8125rem]" data-no-reveal>
+        <div className="wrap flex items-center justify-between h-10 gap-4">
+          <span className="truncate">צריכים לדבר עכשיו? <b className="text-white font-semibold">קו התמיכה פתוח א׳–ה׳, 20:00–00:00</b></span>
+          <span className="flex items-center gap-5 shrink-0">
+            <Link to="/emergency" className="hidden sm:inline hover:text-white transition-colors">מוקד חירום</Link>
+            <a href={PHONE_TEL} className="ltr font-bold text-white hover:text-warm transition-colors">{PHONE_DISPLAY}</a>
+          </span>
+        </div>
+      </div>
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-            <img src="/logo.png" alt="לצדכם" className="h-9 w-auto" />
+      <header className={`sticky top-0 z-50 border-b border-line glass transition-shadow duration-300 ${scrolled ? 'shadow-[0_6px_24px_rgba(15,39,71,0.08)]' : ''}`} data-no-reveal>
+        <div className={`wrap flex items-center gap-8 transition-[height] duration-300 ${scrolled ? 'h-[62px]' : 'h-[76px]'}`}>
+          <Link to="/" className="shrink-0" aria-label="לצדכם — דף הבית">
+            <img src="/logo.png" alt="לצדכם — העמותה למען הגברים בישראל" className={`w-auto transition-[height] duration-300 ${scrolled ? 'h-11' : 'h-14'}`} />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden lg:flex items-center gap-6 flex-1 h-full" aria-label="ניווט ראשי">
             {navLinks.map(link => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`relative px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'text-[#1e40af]'
-                    : scrolled
-                    ? 'text-[#1f2937] hover:text-[#1e40af] hover:bg-[#F8FAFF]'
-                    : 'text-[#1f2937] hover:text-[#1e40af] hover:bg-white/50'
-                }`}
-              >
-                {link.label}
-                {isActive(link.href) && (
-                  <span className="absolute bottom-0.5 right-1/2 translate-x-1/2 w-1 h-1 rounded-full bg-[#1e40af]" />
+              <NavLink key={link.href} to={link.href} end={link.href === '/'}
+                className={({ isActive }) => `relative h-full flex items-center text-[1rem] transition-colors hover:text-brand group ${isActive ? 'font-semibold text-ink' : 'text-ink/85'}`}>
+                {({ isActive }) => (
+                  <>
+                    {link.label}
+                    <span className={`absolute right-0 left-0 bottom-[14px] h-[2px] bg-brand origin-right transition-transform duration-300 ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
+                  </>
                 )}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 mr-auto lg:mr-0">
             {user ? (
-              <div className="relative">
-                <button
-                  onClick={() => setProfileOpen(!profileOpen)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F8FAFF] border border-[#dbeafe] hover:border-[#1e40af]/30 transition-colors"
-                >
-                  <div className="w-7 h-7 rounded-full bg-[#1e40af] flex items-center justify-center text-white text-[12px] font-bold flex-shrink-0">
-                    {user.full_name?.charAt(0) ?? user.email?.charAt(0) ?? '?'}
-                  </div>
-                  <span className="text-[13px] font-medium text-[#1f2937] max-w-[90px] truncate hidden sm:block">
-                    {user.full_name?.split(' ')[0] ?? user.email}
-                  </span>
-                  <ChevronDown size={13} className={`text-[#6b7280] transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
+              <div className="relative" ref={menuRef}>
+                <button onClick={() => setProfileOpen(!profileOpen)} aria-expanded={profileOpen} aria-haspopup="menu"
+                  className="flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-lg border border-line bg-elevated hover:border-line-strong transition-colors">
+                  <span className="avatar !w-8 !h-8 !bg-brand !text-white">{initial}</span>
+                  <span className="text-[.875rem] font-semibold max-w-[90px] truncate hidden sm:block">{firstName}</span>
+                  <ChevronDown size={14} className={`text-muted transition-transform ${profileOpen ? 'rotate-180' : ''}`} />
                 </button>
-
                 {profileOpen && (
-                  <div className="absolute left-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-black/6 overflow-hidden anim-fade-in">
-                    <div className="p-4 bg-[#F8FAFF] border-b border-black/5">
-                      <p className="text-[13px] font-semibold text-[#111827]">{user.full_name}</p>
-                      <p className="text-[11px] text-[#6b7280] truncate mt-0.5">{user.email}</p>
+                  <div role="menu" className="absolute left-0 top-full mt-2 w-60 bg-elevated rounded-xl shadow-2xl border border-line overflow-hidden anim-fade-up">
+                    <div className="p-4 bg-surface border-b border-line">
+                      <p className="font-semibold text-[.9rem]">{user.full_name}</p>
+                      <p className="meta truncate">{user.email}</p>
                     </div>
-                    <Link to="/profile" className="flex items-center gap-2.5 w-full px-4 py-3 text-[13px] text-[#374151] hover:bg-[#F8FAFF] transition-colors font-medium border-b border-black/5">
-                      <User size={14} className="text-[#6b7280]" /> פרופיל
-                    </Link>
-                    <Link to="/cart" className="flex items-center gap-2.5 w-full px-4 py-3 text-[13px] text-[#374151] hover:bg-[#F8FAFF] transition-colors font-medium border-b border-black/5">
-                      <ShoppingCart size={14} className="text-[#6b7280]" /> עגלת קניות
-                    </Link>
-                    <Link to="/chat" className="flex items-center gap-2.5 w-full px-4 py-3 text-[13px] text-[#374151] hover:bg-[#F8FAFF] transition-colors font-medium border-b border-black/5">
-                      <MessageCircle size={14} className="text-[#6b7280]" /> הודעות
-                    </Link>
+                    {[
+                      { to: '/profile', icon: User, label: 'הפרופיל שלי' },
+                      { to: '/cart', icon: ShoppingCart, label: 'סל קניות' },
+                      { to: '/chat', icon: MessageCircle, label: 'הודעות' },
+                    ].map(({ to, icon: Icon, label }) => (
+                      <Link key={to} to={to} role="menuitem" className="flex items-center gap-2.5 px-4 py-3 text-[.9rem] hover:bg-surface transition-colors border-b border-line">
+                        <Icon size={16} className="text-muted" /> {label}
+                      </Link>
+                    ))}
                     {isAdmin && (
-                      <Link to="/admin" className="flex items-center gap-2.5 w-full px-4 py-3 text-[13px] text-[#1e40af] hover:bg-[#F0F4FF] transition-colors font-medium border-b border-black/5">
-                        <Shield size={14} /> פאנל ניהול
+                      <Link to="/admin" role="menuitem" className="flex items-center gap-2.5 px-4 py-3 text-[.9rem] font-semibold text-brand hover:bg-brand-soft transition-colors border-b border-line">
+                        <Shield size={16} /> פאנל ניהול
                       </Link>
                     )}
-                    <button
-                      onClick={handleLogout}
-                      className="flex items-center gap-2.5 w-full px-4 py-3 text-[13px] text-red-500 hover:bg-red-50 transition-colors font-medium"
-                    >
-                      <LogOut size={14} />
-                      התנתקות
+                    <button onClick={handleLogout} role="menuitem" className="flex items-center gap-2.5 w-full px-4 py-3 text-[.9rem] text-danger hover:bg-danger-soft transition-colors">
+                      <LogOut size={16} /> התנתקות
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="hidden sm:block text-[13.5px] font-semibold text-[#1e40af] hover:text-[#1c3a9e] px-3 py-2 rounded-xl hover:bg-[#F8FAFF] transition-colors"
-                >
-                  כניסה
-                </Link>
-                <Link to="/donate" className="btn btn-orange btn-sm">
-                  תרמו עכשיו
-                </Link>
-              </>
+              <Link to="/login" className="btn btn-secondary btn-sm hidden sm:inline-flex">כניסה</Link>
             )}
-
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden p-2 rounded-xl hover:bg-[#F8FAFF] transition-colors"
-            >
-              {menuOpen
-                ? <X size={20} className="text-[#1f2937]" />
-                : <Menu size={20} className="text-[#1f2937]" />
-              }
+            <Link to="/donate" className="btn btn-primary btn-sm">תרומה</Link>
+            <button onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'} aria-expanded={menuOpen}
+              className="lg:hidden p-2 rounded-lg hover:bg-surface transition-colors">
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {menuOpen && (
-        <div className="lg:hidden bg-white border-t border-black/6 shadow-xl anim-fade-in">
-          <nav className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1" dir="rtl">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`px-4 py-3 rounded-xl text-[15px] font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'bg-[#dbeafe] text-[#1e40af]'
-                    : 'text-[#1f2937] hover:bg-[#F8FAFF]'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="border-t border-black/5 mt-2 pt-3 flex gap-2">
-              {!user && (
-                <Link to="/login" className="btn btn-outline btn-sm flex-1">כניסה</Link>
-              )}
-              <Link to="/donate" className="btn btn-orange btn-sm flex-1">תרמו</Link>
-            </div>
-          </nav>
-        </div>
-      )}
-    </header>
+        {menuOpen && (
+          <div className="lg:hidden border-t border-line bg-elevated anim-fade-in">
+            <nav className="wrap py-3 flex flex-col" aria-label="ניווט נייד">
+              {[...navLinks, { label: 'מוקד חירום', href: '/emergency' }].map(link => (
+                <NavLink key={link.href} to={link.href} end={link.href === '/'}
+                  className={({ isActive }) => `py-3.5 border-b border-line text-[1.05rem] ${isActive ? 'font-semibold text-brand' : ''}`}>
+                  {link.label}
+                </NavLink>
+              ))}
+              <div className="flex gap-2 pt-4 pb-2">
+                {!user && <Link to="/login" className="btn btn-secondary flex-1">כניסה</Link>}
+                <a href={PHONE_TEL} className="btn btn-quiet flex-1"><Phone size={16} />התקשרות</a>
+              </div>
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   )
 }

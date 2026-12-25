@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import Loading from '../components/ui/Loading'
+import { formatILS, EmptyState } from '../components/ui/page'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { X, Loader2, ShoppingCart, Heart, Plus } from 'lucide-react'
+import { X, Loader2, Plus, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { cartApi, donationsApi, type CartItem, type Donation } from '../api/cart'
 
-function formatILS(amount: number) {
-  return `₪${amount.toLocaleString('he-IL')}`
-}
 
 export default function Cart() {
   const { user, loading: authLoading } = useAuth()
@@ -79,13 +78,7 @@ export default function Cart() {
     }
   }
 
-  if (authLoading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFF] flex items-center justify-center">
-        <Loader2 size={28} className="animate-spin text-[#1e40af]" />
-      </div>
-    )
-  }
+  if (authLoading) return <Loading fullScreen />
 
   if (!user) return null
 
@@ -95,246 +88,102 @@ export default function Cart() {
 
   const isEmpty = cartItems.length === 0 && donations.length === 0
 
+  const removeBtn = (onClick: () => void, disabled: boolean, label: string) => (
+    <button onClick={onClick} disabled={disabled} aria-label={`הסרת ${label}`} title="הסרה"
+      className="w-8 h-8 rounded-full border border-line flex items-center justify-center text-faint hover:text-danger hover:border-danger transition-colors"><X size={14} /></button>
+  )
+
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F8FAFF] px-4 py-8">
-      <div className="max-w-2xl mx-auto">
-
-        {/* Page header */}
-        <div className="mb-7">
-          <h1 className="text-[26px] font-black text-[#1e1b4b]">סל קניות</h1>
-          <p className="text-[13px] text-[#6b7280] mt-0.5">סקירת שירותים ותרומות לפני תשלום</p>
+    <div>
+      <section className="page-head" style={{ paddingBottom: 32 }}>
+        <div className="wrap">
+          <p className="eyebrow">הסל שלי</p>
+          <h1 className="display mt-3 !text-[clamp(2rem,4vw,3rem)]">שירותים ותרומות</h1>
+          <p className="text-muted mt-2">סקירה לפני תשלום.</p>
         </div>
+      </section>
 
-        {/* Empty state */}
-        {!cartLoading && !donationsLoading && isEmpty && (
-          <div className="bg-white rounded-3xl border border-[#e5e7eb] shadow-sm flex flex-col items-center justify-center py-20 text-center px-6">
-            <div className="w-16 h-16 rounded-full bg-[#EEF2FF] flex items-center justify-center mb-4">
-              <ShoppingCart size={28} className="text-[#4338ca]" />
-            </div>
-            <p className="text-[16px] font-semibold text-[#1e1b4b] mb-1">הסל ריק</p>
-            <p className="text-[13px] text-[#6b7280]">הוסיפו שירותים מדף השירותים או הוסיפו תרומה כאן</p>
-          </div>
-        )}
+      <section className="section !pt-10">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 items-start">
+          <div>
+            {!cartLoading && !donationsLoading && isEmpty && (
+              <div className="mb-10"><EmptyState title="הסל ריק" text="אפשר להוסיף מסלול ליווי מדף השירותים, או תרומה כאן." action={<Link to="/services" className="btn btn-secondary btn-sm">לדף השירותים</Link>} /></div>
+            )}
 
-        {/* Services section */}
-        {(cartLoading || cartItems.length > 0) && (
-          <div className="bg-white rounded-3xl border border-[#e5e7eb] shadow-sm mb-5 overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#f3f4f6] flex items-center gap-2">
-              <ShoppingCart size={16} className="text-[#1e40af]" />
-              <h2 className="text-[15px] font-bold text-[#1e1b4b]">שירותים</h2>
-              <span className="mr-auto text-[13px] text-[#6b7280]">
-                {cartItems.length} פריטים
-              </span>
-            </div>
-
-            {cartLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 size={22} className="animate-spin text-[#1e40af]" />
-              </div>
-            ) : cartItems.length === 0 ? (
-              <div className="py-8 text-center text-[13px] text-[#9ca3af]">אין שירותים בסל</div>
-            ) : (
-              <div className="divide-y divide-[#f3f4f6]">
-                {cartItems.map(item => (
-                  <div key={item.id} className="flex items-center gap-4 px-5 py-4">
-                    {item.payment_plan?.image_url ? (
-                      <img
-                        src={item.payment_plan.image_url}
-                        alt={item.payment_plan.title}
-                        className="w-12 h-12 rounded-xl object-cover shrink-0"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-xl bg-[#EEF2FF] flex items-center justify-center shrink-0">
-                        <ShoppingCart size={18} className="text-[#4338ca]" />
+            {(cartLoading || cartItems.length > 0) && (
+              <div className="mb-10">
+                <div className="flex justify-between items-baseline"><h2 className="h3">מסלולי ליווי</h2><span className="meta">{cartItems.length} פריטים</span></div>
+                {cartLoading ? <Loading /> : (
+                  <div className="rule-top mt-3">
+                    {cartItems.map(item => (
+                      <div key={item.id} className="flex items-center gap-4 py-4 border-b border-line">
+                        {item.payment_plan?.image_url
+                          ? <img src={item.payment_plan.image_url} alt="" className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                          : <span className="w-14 h-14 rounded-lg bg-brand-soft text-brand font-[family-name:var(--font-display)] font-semibold text-[1.25rem] flex items-center justify-center shrink-0">{item.payment_plan?.title?.charAt(0) ?? '·'}</span>}
+                        <div className="flex-1 min-w-0">
+                          <p className="font-semibold truncate">{item.payment_plan?.title ?? 'שירות'}</p>
+                          {item.payment_plan?.subtitle && <p className="meta truncate">{item.payment_plan.subtitle}</p>}
+                        </div>
+                        <span className="font-[family-name:var(--font-display)] font-semibold text-[1.25rem] ltr">{item.payment_plan ? formatILS(item.payment_plan.amount) : '—'}</span>
+                        {removeBtn(() => removeCartItem(item.id), removingCart, item.payment_plan?.title ?? 'שירות')}
                       </div>
-                    )}
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="flex justify-between items-baseline"><h2 className="h3">תרומות</h2>{donations.length > 0 && <span className="meta">{donations.length} תרומות</span>}</div>
+            {donationsLoading ? <Loading /> : donations.length > 0 ? (
+              <div className="rule-top mt-3">
+                {donations.map((donation: Donation) => (
+                  <div key={donation.id} className="flex items-center gap-4 py-4 border-b border-line">
+                    <span className="w-14 h-14 rounded-lg bg-warm-soft text-warning font-semibold flex items-center justify-center shrink-0">₪</span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[14px] font-semibold text-[#1e1b4b] truncate">
-                        {item.payment_plan?.title ?? 'שירות'}
-                      </p>
-                      {item.payment_plan?.subtitle && (
-                        <p className="text-[12px] text-[#6b7280] truncate">{item.payment_plan.subtitle}</p>
-                      )}
+                      <p className="font-semibold">{donation.is_monthly ? 'תרומה חודשית' : 'תרומה חד-פעמית'}</p>
+                      {donation.is_monthly && donation.monthly_day && <p className="meta">חיוב ב-{donation.monthly_day} בכל חודש</p>}
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[14px] font-bold text-[#1e40af]">
-                        {item.payment_plan ? formatILS(item.payment_plan.amount) : '—'}
-                      </span>
-                      <button
-                        onClick={() => removeCartItem(item.id)}
-                        disabled={removingCart}
-                        className="w-7 h-7 rounded-full border border-[#e5e7eb] flex items-center justify-center text-[#9ca3af] hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all"
-                        title="הסר"
-                      >
-                        <X size={13} />
-                      </button>
-                    </div>
+                    <span className="font-[family-name:var(--font-display)] font-semibold text-[1.25rem] ltr">{formatILS(donation.amount)}{donation.is_monthly && <span className="text-[.8rem] text-muted font-normal">/חודש</span>}</span>
+                    {removeBtn(() => removeDonation(donation.id), removingDonation, 'תרומה')}
                   </div>
                 ))}
               </div>
-            )}
-          </div>
-        )}
+            ) : <p className="meta mt-2">אין תרומות בסל.</p>}
 
-        {/* Donations section */}
-        <div className="bg-white rounded-3xl border border-[#e5e7eb] shadow-sm mb-5 overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#f3f4f6] flex items-center gap-2">
-            <Heart size={16} className="text-[#e11d48]" />
-            <h2 className="text-[15px] font-bold text-[#1e1b4b]">תרומות</h2>
-            {donations.length > 0 && (
-              <span className="mr-auto text-[13px] text-[#6b7280]">
-                {donations.length} תרומות
-              </span>
-            )}
-          </div>
-
-          {/* Existing donations */}
-          {donationsLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 size={22} className="animate-spin text-[#1e40af]" />
-            </div>
-          ) : donations.length > 0 ? (
-            <div className="divide-y divide-[#f3f4f6]">
-              {donations.map((donation: Donation) => (
-                <div key={donation.id} className="flex items-center gap-4 px-5 py-4">
-                  <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
-                    <Heart size={18} className="text-[#e11d48]" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-semibold text-[#1e1b4b]">
-                      {donation.is_monthly ? 'תרומה חודשית' : 'תרומה חד-פעמית'}
-                    </p>
-                    {donation.is_monthly && (donation as Donation & { monthly_day?: number }).monthly_day && (
-                      <p className="text-[12px] text-[#6b7280]">
-                        חיוב בכל חודש ביום {(donation as Donation & { monthly_day?: number }).monthly_day}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-[14px] font-bold text-[#e11d48]">
-                      {formatILS(donation.amount)}
-                      {donation.is_monthly && <span className="text-[11px] font-normal text-[#9ca3af]">/חודש</span>}
-                    </span>
-                    <button
-                      onClick={() => removeDonation(donation.id)}
-                      disabled={removingDonation}
-                      className="w-7 h-7 rounded-full border border-[#e5e7eb] flex items-center justify-center text-[#9ca3af] hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all"
-                      title="הסר"
-                    >
-                      <X size={13} />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="py-5 px-5 text-center text-[13px] text-[#9ca3af]">אין תרומות בסל</div>
-          )}
-
-          {/* Add donation form */}
-          <div className="px-5 py-5 border-t border-[#f3f4f6] bg-[#F8FAFF]">
-            <p className="text-[13px] font-semibold text-[#374151] mb-3">הוסף תרומה</p>
-            <form onSubmit={handleAddDonation} className="space-y-3">
-              <div>
-                <label className="block text-[12px] font-medium text-[#6b7280] mb-1">סכום (₪)</label>
-                <input
-                  type="number"
-                  min={1}
-                  step={1}
-                  value={donationAmount}
-                  onChange={e => setDonationAmount(e.target.value)}
-                  placeholder="50"
-                  className="w-full border border-[#e5e7eb] rounded-xl px-4 py-2.5 text-[14px] text-[#374151] bg-white focus:outline-none focus:border-[#1e40af]"
-                  dir="ltr"
-                  disabled={addingDonation}
-                />
+            <form onSubmit={handleAddDonation} className="panel-quiet mt-6 space-y-4" data-no-reveal>
+              <p className="font-semibold">הוספת תרומה</p>
+              <div className="flex flex-wrap items-end gap-4">
+                <div className="w-36"><label className="label" htmlFor="c-amount">סכום (₪)</label>
+                  <input id="c-amount" type="number" min={1} step={1} inputMode="numeric" value={donationAmount} onChange={e => setDonationAmount(e.target.value)} placeholder="50" className="input" dir="ltr" disabled={addingDonation} /></div>
+                <label className="flex items-center gap-2 cursor-pointer select-none pb-3">
+                  <input type="checkbox" checked={isMonthly} onChange={e => setIsMonthly(e.target.checked)} className="w-4 h-4 accent-[var(--color-brand)]" disabled={addingDonation} />
+                  <span>תרומה חודשית קבועה</span>
+                </label>
+                {isMonthly && (
+                  <div className="w-28"><label className="label" htmlFor="c-day">יום חיוב</label>
+                    <input id="c-day" type="number" min={1} max={28} value={monthlyDay} onChange={e => setMonthlyDay(Number(e.target.value))} className="input" dir="ltr" disabled={addingDonation} /></div>
+                )}
               </div>
-
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={isMonthly}
-                  onChange={e => setIsMonthly(e.target.checked)}
-                  className="w-4 h-4 rounded accent-[#1e40af]"
-                  disabled={addingDonation}
-                />
-                <span className="text-[13px] text-[#374151]">תרומה חודשית קבועה</span>
-              </label>
-
-              {isMonthly && (
-                <div>
-                  <label className="block text-[12px] font-medium text-[#6b7280] mb-1">יום חיוב בחודש (1–28)</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={28}
-                    value={monthlyDay}
-                    onChange={e => setMonthlyDay(Number(e.target.value))}
-                    className="w-24 border border-[#e5e7eb] rounded-xl px-4 py-2.5 text-[14px] text-[#374151] bg-white focus:outline-none focus:border-[#1e40af]"
-                    dir="ltr"
-                    disabled={addingDonation}
-                  />
-                </div>
-              )}
-
-              {donationError && (
-                <div className="bg-red-50 border border-red-100 text-red-600 text-[13px] px-4 py-2.5 rounded-xl">
-                  {donationError}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={addingDonation || !donationAmount}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-[13px] hover:bg-[#1c3a9e] transition-colors disabled:opacity-50"
-              >
-                {addingDonation ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-                {addingDonation ? 'מוסיף...' : 'הוסף תרומה'}
+              {isMonthly && <p className="hint !mt-0">יום בחודש, בין 1 ל-28.</p>}
+              {donationError && <p className="error-box" role="alert">{donationError}</p>}
+              <button type="submit" disabled={addingDonation || !donationAmount} className="btn btn-secondary btn-sm">
+                {addingDonation ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}{addingDonation ? 'מוסיף…' : 'הוספה לסל'}
               </button>
             </form>
           </div>
+
+          <aside className="panel lg:sticky lg:top-24" data-no-reveal>
+            <h2 className="h3">סיכום</h2>
+            <dl className="mt-4 space-y-2.5 text-[.95rem]">
+              <div className="flex justify-between"><dt className="text-muted">מסלולי ליווי</dt><dd className="ltr">{formatILS(servicesTotal)}</dd></div>
+              <div className="flex justify-between"><dt className="text-muted">תרומות</dt><dd className="ltr">{formatILS(donationsTotal)}</dd></div>
+              <div className="flex justify-between items-baseline pt-3 mt-1 border-t border-line"><dt className="font-semibold">סה״כ לתשלום</dt><dd className="font-[family-name:var(--font-display)] font-semibold text-[2rem] ltr">{formatILS(grandTotal)}</dd></div>
+            </dl>
+            <button type="button" disabled className="btn btn-primary btn-block btn-lg mt-5" aria-describedby="checkout-soon">המשך לתשלום</button>
+            <p id="checkout-soon" className="meta text-center mt-2.5 flex items-center justify-center gap-1.5"><Lock size={13} />תשלום מאובטח יתווסף בקרוב</p>
+          </aside>
         </div>
-
-        {/* Total + checkout */}
-        {!isEmpty && (
-          <div className="bg-white rounded-3xl border border-[#e5e7eb] shadow-sm px-6 py-5">
-            <div className="space-y-2 mb-4">
-              {servicesTotal > 0 && (
-                <div className="flex justify-between text-[13px] text-[#6b7280]">
-                  <span>שירותים</span>
-                  <span>{formatILS(servicesTotal)}</span>
-                </div>
-              )}
-              {donationsTotal > 0 && (
-                <div className="flex justify-between text-[13px] text-[#6b7280]">
-                  <span>תרומות</span>
-                  <span>{formatILS(donationsTotal)}</span>
-                </div>
-              )}
-              <div className="border-t border-[#f3f4f6] pt-2 flex justify-between text-[16px] font-bold text-[#1e1b4b]">
-                <span>סה״כ לתשלום</span>
-                <span className="text-[#1e40af]">{formatILS(grandTotal)}</span>
-              </div>
-            </div>
-
-            {/* Checkout button — disabled, coming soon */}
-            <div className="relative group">
-              <button
-                type="button"
-                disabled
-                className="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-bold text-[16px] opacity-50 cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                המשך לתשלום
-              </button>
-              {/* Tooltip */}
-              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[#1e1b4b] text-white text-[12px] font-medium px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-                בקרוב — תשלום Tranzila יתווסף בקרוב
-              </div>
-            </div>
-          </div>
-        )}
-
-      </div>
+      </section>
     </div>
   )
 }

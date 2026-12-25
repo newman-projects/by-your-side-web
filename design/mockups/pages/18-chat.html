@@ -1,0 +1,32 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הודעות — לצדכם</title>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../motion.css"><script src="../shared.js"></script><script src="../motion.js"></script>
+<style>.wrapc{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 77px)}
+.list{grid-column:2;grid-row:1;border-left:1px solid var(--border);background:var(--surface)}
+.conv{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);align-items:center}.conv.on{background:var(--interactive)}
+.thread{grid-column:1;grid-row:1;display:flex;flex-direction:column}
+.msgs{flex:1;padding:28px 40px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:60%;padding:12px 16px;border-radius:var(--r-lg);font-size:var(--step-sm);line-height:1.6}
+.m.them{background:var(--surface-elevated);border:1px solid var(--border);align-self:flex-start}
+.m.me{background:var(--text);color:var(--surface);align-self:flex-end}
+.m time{display:block;font-size:11px;opacity:.65;margin-top:4px}</style></head>
+<body>
+<header class="site-header"><div class="wrap" style="max-width:none"><a class="brand"><span class="he">לצדכם</span></a><nav class="nav"><a>בית</a><a class="on">הודעות</a><a>הפרופיל שלי</a></nav><div class="header-actions"><span data-i="bag"></span><span class="avatar">יכ</span></div></div></header>
+<div class="wrapc">
+  <aside class="list">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--border)"><h1 class="h3">הודעות</h1><a class="btn btn-sm btn-quiet"><span data-i="plus"></span>שיחה חדשה</a></div>
+    <div class="conv on"><span class="avatar">רש</span><div><b style="font-size:var(--step-sm)">רונית שגיא</b><p class="meta">עובדת סוציאלית · נתראה ביום שני</p></div><span class="meta num">14:02</span></div>
+    <div class="conv"><span class="avatar">מל</span><div><b style="font-size:var(--step-sm)">עו״ד מיכל לוי</b><p class="meta">שלחתי את הטיוטה</p></div><span class="meta">אתמול</span></div>
+    <div class="conv"><span class="avatar">קג</span><div><b style="font-size:var(--step-sm)">קבוצת גירושין ת״א</b><p class="meta">אבי: תודה לכולם על אתמול</p></div><span class="tag clay num">3</span></div>
+    <div class="conv"><span class="avatar">צל</span><div><b style="font-size:var(--step-sm)">צוות לצדכם</b><p class="meta">הקלטת הווביינר זמינה</p></div><span class="meta">ב׳</span></div>
+  </aside>
+  <section class="thread">
+    <div style="display:flex;gap:12px;align-items:center;padding:16px 40px;border-bottom:1px solid var(--border)"><span class="avatar">רש</span><div><b>רונית שגיא</b><p class="meta">עובדת סוציאלית · המלווה שלך</p></div></div>
+    <div class="msgs">
+      <p class="meta" style="align-self:center">היום</p>
+      <div class="m them">היי יונתן, איך עבר הסופ״ש עם הילדים?<time class="num">13:40</time></div>
+      <div class="m me">היה טוב יותר ממה שחשבתי. נועה כבר שאלה מתי הם באים שוב.<time class="num">13:52</time></div>
+      <div class="m them">זה סימן מצוין. בוא נדבר על זה בפגישה ביום שני — נכין יחד את לוח הזמנים לחנוכה.<time class="num">14:02</time></div>
+    </div>
+    <div style="display:flex;gap:10px;padding:16px 40px;border-top:1px solid var(--border)"><div class="input ph" style="flex:1">כתיבת הודעה...</div><a class="btn btn-primary">שליחה</a></div>
+  </section>
+</div></body></html>

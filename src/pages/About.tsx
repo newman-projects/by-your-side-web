@@ -1,156 +1,107 @@
 import { Link } from 'react-router-dom'
-import { Heart, Users, MapPin, Clock, ArrowLeft, CheckCircle } from 'lucide-react'
+import { CountUp, Photo } from '../components/ui/motion'
+import { LineChart } from '../components/ui/charts'
+import { PageHead, SectionHead } from '../components/ui/page'
 
-const locations = [
-  'בני ברק', 'רמת גן', 'תל אביב', 'טבריה',
-  'ראשון לציון', 'ירושלים', 'נהר', 'פרדס חנה',
-  'מודיעין', 'גוש עציון', 'כפר מלא',
+const branches: [string, string][] = [
+  ['בני ברק', 'משרד ראשי'], ['תל אביב', 'קבוצות וייעוץ'], ['ירושלים', 'קבוצות וייעוץ'], ['ראשון לציון', 'ייעוץ'],
+  ['רמת גן', 'ייעוץ'], ['מודיעין', 'קבוצה'], ['פרדס חנה', 'קבוצה'], ['טבריה', 'ייעוץ'],
+  ['גוש עציון', 'קבוצה'], ['כפר מל״ל', 'ייעוץ'], ['נהריה', 'ייעוץ'],
 ]
 
-const whoWeHelp = [
-  'אבות גרושים בכל שלבי ההליך',
-  'קורבנות ניכור הורי',
-  'גברים נפגעי אלימות פיזית ורגשית',
-  'מתמודדים עם האשמות שווא',
-  'חיילי מילואים ומשפחותיהם',
-  'גברים בהליכי גירושין מורכבים',
+const audience = [
+  ['אבות גרושים', 'בכל שלבי ההליך — לפני ההחלטה, בזמן הדיונים ואחרי.'],
+  ['גברים נפגעי אלימות', 'אלימות פיזית, רגשית או כלכלית בתוך המשפחה.'],
+  ['קורבנות ניכור הורי', 'אבות שהקשר עם ילדיהם נפגע או נותק.'],
+  ['מתמודדים עם האשמות שווא', 'ליווי רגשי ומשפטי בזמן חקירה והליכים.'],
+  ['חיילי מילואים ומשפחותיהם', 'מענה ייעודי לזוגות ומשפחות אחרי שירות ממושך.'],
+  ['גברים בהליכי גירושין מורכבים', 'מקרים עם רכוש, הגירה או מעורבות רשויות.'],
+]
+
+const values = [
+  ['אמפתיה', 'כל גבר ראוי לשמיעה, לכבוד ולטיפול מקצועי.'],
+  ['קהילה', 'תמיכה הדדית של אבות שעברו את אותה דרך.'],
+  ['נגישות', 'שירותים ב-11 ערים, ובווידאו לכל מקום בארץ.'],
+  ['מקצועיות', 'עובדים סוציאליים, פסיכולוגים ומשפטנים מוסמכים.'],
 ]
 
 export default function About() {
   return (
-    <div dir="rtl" className="bg-white">
-      {/* Hero */}
-      <section className="relative bg-[#F8FAFF] overflow-hidden pt-28 pb-20">
-        <div className="blob w-[500px] h-[500px] bg-[#dbeafe]/50 -top-20 -right-20" />
-        <div className="blob w-[300px] h-[300px] bg-[#ede9fe]/40 bottom-0 left-10" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl">
-            <p className="section-eyebrow mb-4">מי אנחנו</p>
-            <h1 className="section-heading mb-5">אודות לצדכם</h1>
-            <p className="section-lead">
-              מרכז לתמיכה מקצועית, סיוע נפשי, טיפול ושיקום גברים נפגעי אלימות ואבות גרושים בישראל — כבר מעל עשור.
-            </p>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 40" className="w-full block" preserveAspectRatio="none" style={{ height: 40 }}>
-            <path d="M0,40 C480,0 960,0 1440,40 L1440,40 L0,40 Z" fill="white" />
-          </svg>
-        </div>
-      </section>
+    <div>
+      <PageHead eyebrow="אודות" title="עמותה שקמה כי לאבות לא היה לאן לפנות."
+        lead="לצדכם פועלת יותר מעשור ומלווה אבות גרושים וגברים נפגעי אלימות — מקצועית, בלי שיפוט, ובמחיר שאפשר לעמוד בו." />
 
-      {/* Mission */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="section-eyebrow mb-3">המשימה שלנו</p>
-              <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-black text-[#111827] mb-6 leading-tight">
-                כל אבא ראוי<br />
-                <span className="text-[#1e40af]">לתמיכה ולהזדמנות</span>
-              </h2>
-              <div className="space-y-4 text-[#6b7280] text-[15px] leading-relaxed">
-                <p>
-                  לצדכם הוקמה מתוך הכרה כי אבות רבים בישראל מוצאים את עצמם לבד מול מערכת מסובכת של גירושין, ניכור הורי, משמורת וסוגיות משפטיות — ללא תמיכה מקצועית ומותאמת.
-                </p>
-                <p>
-                  אנחנו מספקים מרחב בטוח ומכבד בו גברים יכולים לקבל עזרה, לשתף, ולחזור לתפקד כאבות טובים ואנשים שלמים.
-                </p>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { num: '2,000+', label: 'גברים טיפלנו' },
-                { num: '10+', label: 'שנות פעילות' },
-                { num: '11', label: 'סניפים בארץ' },
-                { num: '50+', label: 'מטפלים ומתנדבים' },
-              ].map((s, i) => (
-                <div key={i} className="bg-[#F8FAFF] rounded-2xl p-6 text-center border border-[#dbeafe]">
-                  <div className="text-[2rem] font-black text-[#1e40af] mb-1">{s.num}</div>
-                  <div className="text-[12px] text-[#6b7280] font-medium">{s.label}</div>
-                </div>
-              ))}
-            </div>
+      <section className="section">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 items-center">
+          <Photo caption="צוות העמותה, בני ברק" style={{ height: 420 }} />
+          <div>
+            <p className="eyebrow"><span className="idx">01</span> המשימה</p>
+            <h2 className="h2 mt-2.5">כל אבא ראוי <span className="mark">לתמיכה ולהזדמנות</span></h2>
+            <p className="text-muted mt-4">לצדכם הוקמה מתוך הכרה שאבות רבים בישראל מוצאים את עצמם לבד מול מערכת מסובכת של גירושין, ניכור הורי, משמורת וסוגיות משפטיות — בלי תמיכה מקצועית ומותאמת.</p>
+            <p className="text-muted mt-3">אנחנו מספקים מרחב בטוח ומכבד שבו גברים יכולים לקבל עזרה, לשתף, ולחזור לתפקד כאבות טובים ואנשים שלמים.</p>
           </div>
         </div>
       </section>
 
-      {/* Who we help */}
-      <section className="py-20 bg-[#F8FAFF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="section-eyebrow mb-3">קהל היעד</p>
-              <h2 className="text-[clamp(1.75rem,4vw,2.5rem)] font-black text-[#111827] mb-6 leading-tight">
-                למי אנחנו פונים
-              </h2>
-              <ul className="space-y-3">
-                {whoWeHelp.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <CheckCircle size={18} className="text-[#1e40af] flex-shrink-0" />
-                    <span className="text-[15px] text-[#1f2937] font-medium">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <div className="wrap">
+        <div className="stats">
+          {[['2,000+', 'גברים שליווינו'], ['10+', 'שנות פעילות'], ['11', 'סניפים בארץ'], ['50+', 'מטפלים ומתנדבים']].map(([v, l]) => (
+            <div key={l} className="stat"><div className="v"><CountUp value={v} /></div><div className="l">{l}</div></div>
+          ))}
+        </div>
+      </div>
 
-            {/* Values */}
-            <div className="grid grid-cols-1 gap-4">
-              {[
-                { icon: Heart, color: '#f97316', bg: '#fff7ed', title: 'אמפתיה', desc: 'כל גבר ראוי לשמיעה, כבוד וטיפול מקצועי' },
-                { icon: Users, color: '#1e40af', bg: '#dbeafe', title: 'קהילה', desc: 'יחד חזקים יותר — תמיכה הדדית ואמיתית' },
-                { icon: MapPin, color: '#059669', bg: '#d1fae5', title: 'נגישות', desc: 'שירותים ב-11 ערים, לכל גבר בישראל' },
-                { icon: Clock, color: '#7c3aed', bg: '#ede9fe', title: 'מקצועיות', desc: 'עובדים סוציאליים, פסיכולוגים ומשפטנים' },
-              ].map((v, i) => {
-                const Icon = v.icon
-                return (
-                  <div key={i} className="card p-4 flex items-center gap-4 card-accent">
-                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: v.bg }}>
-                      <Icon size={18} style={{ color: v.color }} />
-                    </div>
-                    <div>
-                      <h3 className="text-[15px] font-bold text-[#111827]">{v.title}</h3>
-                      <p className="text-[13px] text-[#6b7280]">{v.desc}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
+      <section className="section">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[4fr_8fr] gap-10">
+          <div>
+            <p className="eyebrow"><span className="idx">02</span> צמיחה</p>
+            <h2 className="h2 mt-2.5">עשור של עבודה</h2>
+            <p className="text-muted mt-3">מעמותה עם מטפל אחד בבני ברק — ל-50 מטפלים ומתנדבים ב-11 ערים.</p>
+          </div>
+          <div className="panel">
+            <LineChart values={[1, 2, 4, 7, 11, 15, 22, 30, 38, 46, 52]} labels={['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']} />
+            <p className="meta">מטפלים ומתנדבים לפי שנה · להמחשה</p>
           </div>
         </div>
       </section>
 
-      {/* Locations */}
-      <section className="py-20 bg-[#1e40af] relative overflow-hidden">
-        <div className="blob w-96 h-96 bg-[#2563eb]/60 -top-20 -right-20" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
-          <h2 className="section-heading-white mb-3">אנחנו בכל הארץ</h2>
-          <p className="text-white/70 text-[16px] mb-10">פעילים ב-{locations.length} מיקומים ברחבי ישראל</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            {locations.map(city => (
-              <div key={city} className="flex items-center gap-1.5 bg-white/15 border border-white/25 text-white px-4 py-2.5 rounded-full text-[14px] font-medium backdrop-blur-sm">
-                <MapPin size={12} className="text-white/70" />
-                {city}
+      <section className="section">
+        <div className="wrap">
+          <SectionHead idx="03" eyebrow="למי אנחנו עוזרים" title="קהל היעד" lead="אנחנו לא שואלים מי צודק. אנחנו שואלים מה צריך כדי שתחזרו לעמוד על הרגליים." />
+          <div className="rule-top">
+            {audience.map(([t, d], i) => (
+              <div key={t} className="index-row">
+                <span className="n">{String(i + 1).padStart(2, '0')}</span><span className="h3">{t}</span><span className="text-muted">{d}</span><span />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
-          <h2 className="text-[clamp(1.6rem,4vw,2.4rem)] font-black text-[#111827] mb-4">
-            מוכנים להתחיל?
-          </h2>
-          <p className="section-lead mb-8">פנו אלינו היום וקבלו ייעוץ ראשוני ללא עלות.</p>
-          <div className="flex gap-3 justify-center flex-wrap">
-            <Link to="/contact" className="btn btn-blue">
-              צרו קשר
-              <ArrowLeft size={16} className="rotate-180" />
-            </Link>
-            <Link to="/services" className="btn btn-outline">השירותים שלנו</Link>
+      <section className="section">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10">
+          <div><p className="eyebrow"><span className="idx">04</span> העקרונות שלנו</p><h2 className="h2 mt-2.5">איך אנחנו עובדים</h2></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 reveal-kids">
+            {values.map(([t, d]) => (
+              <div key={t} className="py-6 border-t border-line"><h3 className="h3">{t}</h3><p className="text-muted">{d}</p></div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10">
+          <div>
+            <p className="eyebrow"><span className="idx">05</span> סניפים</p>
+            <h2 className="h2 mt-2.5">אנחנו בכל הארץ</h2>
+            <p className="text-muted mt-3">פנו אלינו וקבלו ייעוץ ראשוני ללא עלות.</p>
+            <Link to="/contact" className="btn btn-primary mt-6">יצירת קשר</Link>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+            {branches.map(([c, k]) => (
+              <li key={c} className="flex justify-between py-3 border-b border-line text-[.95rem]"><span>{c}</span><span className="text-muted">{k}</span></li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

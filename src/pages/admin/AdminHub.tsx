@@ -1,77 +1,56 @@
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { BarChart3, Users, Landmark, ChevronLeft } from 'lucide-react'
-import type { ReactNode } from 'react'
 import AdminShell from '../../components/admin/AdminShell'
 import { adminApi } from '../../api/admin'
 import { useAuth } from '../../context/AuthContext'
-
-interface Section {
-  to: string
-  title: string
-  description: string
-  icon: ReactNode
-  color: string
-  stat?: string
-}
+import { CountUp } from '../../components/ui/motion'
+import { Spark } from '../../components/ui/charts'
+import { formatILS } from './AdminDashboard'
 
 export default function AdminHub() {
   const { user, isAdmin } = useAuth()
-  const { data: summary } = useQuery({
-    queryKey: ['admin', 'summary'],
-    queryFn: adminApi.summary,
-    enabled: isAdmin,
-  })
+  const q = { enabled: isAdmin }
+  const { data: summary } = useQuery({ queryKey: ['admin', 'summary'], queryFn: adminApi.summary, ...q })
+  const { data: upm } = useQuery({ queryKey: ['admin', 'usersPerMonth'], queryFn: adminApi.usersPerMonth, ...q })
 
-  const sections: Section[] = [
-    {
-      to: '/admin/dashboard',
-      title: 'לוח בקרה',
-      description: 'סיכום נתונים, משתמשים חדשים לפי חודש והכנסות מתרומות ושירותים',
-      icon: <BarChart3 size={22} className="text-[#4338ca]" />,
-      color: 'bg-[#EEF2FF]',
-      stat: summary ? `₪${summary.total_revenue.toLocaleString('he-IL')} סה״כ הכנסות` : undefined,
-    },
-    {
-      to: '/admin/users',
-      title: 'ניהול משתמשים',
-      description: 'חיפוש משתמשים, צפייה בפרטים, רכישות ותרומות, והרשאות מנהל',
-      icon: <Users size={22} className="text-green-600" />,
-      color: 'bg-green-50',
-      stat: summary ? `${summary.total_users} משתמשים` : undefined,
-    },
-    {
-      to: '/admin/grants',
-      title: 'מענקים',
-      description: 'מענקים שנמצאו בסריקה היומית, סטטוס, הערות וטיוטות בקשה',
-      icon: <Landmark size={22} className="text-amber-600" />,
-      color: 'bg-amber-50',
-    },
+  const sections = [
+    { to: '/admin/dashboard', title: 'לוח בקרה', description: 'משתמשים חדשים לפי חודש, הכנסות מתרומות ומשירותים.',
+      stat: summary ? `${formatILS(summary.total_revenue)} הכנסות` : undefined },
+    { to: '/admin/users', title: 'ניהול משתמשים', description: 'חיפוש משתמשים, פרטים, רכישות ותרומות, והרשאות מנהל.',
+      stat: summary ? `${summary.total_users.toLocaleString('he-IL')} משתמשים` : undefined },
+    { to: '/admin/grants', title: 'מענקים', description: 'מענקים מהסריקה היומית: סטטוס, הערות וטיוטות בקשה.' },
+    { to: '/court-rulings', title: 'פסיקות', description: 'מאגר פסיקות בית המשפט לענייני משפחה, והפעלת איסוף.' },
   ]
 
+  const growth = (upm?.data ?? []).slice(-12).map(d => d.count ?? 0)
+
   return (
-    <AdminShell
-      title="פאנל ניהול"
-      subtitle={`שלום, ${user?.full_name || user?.email || ''}`}
-    >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {sections.map(s => (
-          <Link
-            key={s.to}
-            to={s.to}
-            className="group bg-white rounded-3xl border border-[#e5e7eb] p-6 shadow-sm hover:border-[#1e40af] hover:shadow-md transition-all flex flex-col gap-4"
-          >
-            <div className="flex items-center justify-between">
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${s.color}`}>
-                {s.icon}
-              </div>
-              <ChevronLeft size={18} className="text-[#9ca3af] group-hover:text-[#1e40af] transition-colors" />
+    <AdminShell title={`שלום, ${user?.full_name?.split(' ')[0] || 'מנהל'}`} subtitle="מה קורה בעמותה היום.">
+      {summary && (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {[
+            ['משתמשים', String(summary.total_users)],
+            ['הכנסות', formatILS(summary.total_revenue)],
+            ['מתנדבים', String(summary.active_volunteers)],
+            ['מאמרים', String(summary.total_articles)],
+          ].map(([l, v], i) => (
+            <div key={l} className="panel !p-5">
+              <p className="meta">{l}</p>
+              <p className="font-[family-name:var(--font-display)] font-semibold text-[2rem] leading-tight mt-1 ltr text-right"><CountUp value={v} /></p>
+              {i === 0 && growth.length > 1 && <div className="mt-2"><Spark values={growth} /></div>}
             </div>
-            <div>
-              <h2 className="text-[18px] font-black text-[#1e1b4b] mb-1">{s.title}</h2>
-              <p className="text-[13px] text-[#6b7280] leading-relaxed">{s.description}</p>
-            </div>
-            {s.stat && <p className="text-[12px] font-semibold text-[#1e40af] mt-auto">{s.stat}</p>}
+          ))}
+        </div>
+      )}
+
+      <h2 className="h3 mb-3">אזורי ניהול</h2>
+      <div className="rule-top">
+        {sections.map((s, i) => (
+          <Link key={s.to} to={s.to} className="index-row md:!grid-cols-[56px_3fr_5fr_180px]">
+            <span className="n">{String(i + 1).padStart(2, '0')}</span>
+            <span className="h3">{s.title}</span>
+            <span className="text-muted">{s.description}</span>
+            <span className="go">{s.stat ?? 'פתיחה'} ←</span>
           </Link>
         ))}
       </div>
